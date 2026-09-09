@@ -5,11 +5,25 @@
  * Nothing factual — no stat, service, credential or contact detail — is invented.
  */
 
+/**
+ * Canonical origin for metadata, JSON-LD and the sitemap.
+ *
+ * beyondfitness.in is in DNS but has no A record, so it currently serves
+ * nothing — pointing canonical tags and OG images at it would break every
+ * shared link preview. Default to the origin that is actually live, and
+ * override it the moment the custom domain is attached to the Vercel project:
+ *
+ *   Vercel → Settings → Environment Variables
+ *   NEXT_PUBLIC_SITE_URL = https://beyondfitness.in
+ */
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://beyond-fitness-three.vercel.app";
+
 export const site = {
   name: "Beyond Fitness",
   legalName: "Beyond Fitness Lifestyle Centre",
   tagline: "Doctor-Led Fitness · Chennai",
-  url: "https://beyondfitness.in",
+  url: SITE_URL,
   locality: "Nungambakkam, Chennai",
 } as const;
 

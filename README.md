@@ -112,6 +112,25 @@ not be presented as documentary photos.
 - `prefers-reduced-motion` is honoured throughout: animations resolve to their
   final state rather than being skipped, so nothing becomes unreachable.
 
+## Deployment
+
+Pushed to `Akkashjudo/beyond-fitness`; the existing Vercel project auto-deploys
+`main`. `vercel.json` pins the framework to `nextjs` because the project was
+originally created against a plain-HTML repo and Vercel reuses its stored
+preset rather than re-detecting.
+
+**`beyondfitness.in` is not live.** It resolves in DNS but has no A record, so
+canonical tags and OG images pointed at it would break every shared link
+preview. `SITE_URL` in `lib/site.ts` therefore defaults to the working
+`*.vercel.app` origin. When the domain is attached to the Vercel project, set:
+
+```
+NEXT_PUBLIC_SITE_URL = https://beyondfitness.in
+```
+
+in Vercel → Settings → Environment Variables and redeploy. Nothing else needs
+to change.
+
 ## Measured results
 
 Lighthouse against `next start` (production build):
