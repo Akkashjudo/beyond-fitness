@@ -27,8 +27,20 @@ const geistMono = Geist_Mono({
 const description =
   "Beyond Fitness is a doctor-led fitness and wellness centre in Nungambakkam, Chennai. Founded by Dr. Ram Niranjan — training and nutrition built on your bloodwork, across 5,000 sq ft.";
 
+/**
+ * Preview deployments must resolve their own OG image, not the production
+ * domain's — that host still serves the previous site, so every preview link
+ * shared with the client would render a stale or broken card. Production
+ * deploys and local builds keep the canonical domain.
+ */
+const metadataOrigin =
+  process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" &&
+  process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : site.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(metadataOrigin),
   title: {
     default: "Beyond Fitness — Doctor-Led Fitness in Chennai",
     template: "%s · Beyond Fitness",
