@@ -202,21 +202,30 @@ searches for "Beyond Fitness" still resolve here after the rename.
 
 ## Measured results
 
-Lighthouse 12 against `next start` (production build, headless Chrome):
+Lighthouse 12, headless Chrome. **Live** is the deployed Vercel origin;
+**local** is `next start` on the same build.
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | **100** | **100** | **100** | **100** |
-| Mobile (simulated 4G) | **92** | **100** | **100** | **100** |
+| Desktop — live | **99** | **100** | **100** | **100** |
+| Mobile — live (simulated 4G) | **94** | **100** | **100** | **100** |
+| Desktop — local | 100 | 100 | 100 | 100 |
+| Mobile — local | 92 | 100 | 100 | 100 |
 
-| | FCP | LCP | CLS | TBT | Speed Index |
-|---|---|---|---|---|---|
-| Desktop | 0.3s | 0.7s | **0** | **0ms** | 0.5s |
-| Mobile | 1.0s | 3.3s | **0** | 30ms | 1.4s |
+| | LCP | CLS | TBT |
+|---|---|---|---|
+| Desktop — live | 0.8s | 0.021 | **0ms** |
+| Mobile — live | 3.1s | 0.019 | 50ms |
+| Desktop — local | 0.7s | **0** | **0ms** |
+| Mobile — local | 3.3s | **0** | 30ms |
 
-Zero failing accessibility, best-practices or SEO audits. Mobile LCP is the
-hero image under Lighthouse's simulated 4G; the image itself is 31 KB, so
-real-world LCP behind a CDN is substantially better.
+Zero failing accessibility, best-practices or SEO audits anywhere.
+
+Mobile scores *better* live than locally — the CDN more than offsets the
+network hop. The CLS that appears only on the live origin (~0.02, against a
+0.1 "good" threshold) is the webfont swap: locally the fonts arrive instantly,
+so the fallback is never really on screen. `next/font` already generates a
+metric-matched fallback; closing the last 0.02 is not worth further weight.
 
 Verified separately: no horizontal overflow at 375 or 1440, no console errors
 on a clean load, no element left at opacity 0 after a full-page scroll, and
