@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "solid" | "outline" | "ghost" | "solid-on-ink" | "outline-on-ink";
+type Variant = "primary" | "chalk" | "outline" | "ghost";
 type Size = "md" | "lg";
 
 const base =
@@ -16,32 +16,27 @@ const sizes: Record<Size, string> = {
 };
 
 /**
- * Hover is a colour sweep that rises from the bottom edge, not a scale or a
- * glow. The sweep is a pseudo-sibling <span> so it can be clipped by the
- * button's own overflow without touching the label.
+ * Hover is a colour sweep that rises from the bottom edge — not a scale, not
+ * a glow, not a shadow. The sweep is a sibling <span> so the button's own
+ * overflow clips it without touching the label.
  */
 const variants: Record<Variant, { shell: string; sweep: string }> = {
-  solid: {
-    shell: "bg-ink text-on-ink hover:text-white",
-    sweep: "bg-crimson",
+  primary: {
+    shell: "bg-pink text-white hover:text-void",
+    sweep: "bg-white",
+  },
+  chalk: {
+    shell: "bg-paper text-void hover:text-white",
+    sweep: "bg-pink",
   },
   outline: {
     shell:
-      "border border-[color:var(--color-rule)] text-ink hover:text-on-ink hover:border-ink",
-    sweep: "bg-ink",
+      "border border-[color:var(--color-rule-strong)] text-paper hover:border-paper hover:text-void",
+    sweep: "bg-paper",
   },
   ghost: {
-    shell: "text-ink hover:text-crimson px-0",
+    shell: "px-0 text-paper hover:text-pink",
     sweep: "hidden",
-  },
-  "solid-on-ink": {
-    shell: "bg-bone text-ink hover:text-white",
-    sweep: "bg-crimson",
-  },
-  "outline-on-ink": {
-    shell:
-      "border border-[rgba(242,239,233,0.32)] text-on-ink hover:text-ink hover:border-bone",
-    sweep: "bg-bone",
   },
 };
 
@@ -62,7 +57,7 @@ type ButtonProps = OwnProps &
 export function Button(props: AnchorProps | ButtonProps) {
   const {
     children,
-    variant = "solid",
+    variant = "primary",
     size = "md",
     className,
     arrow = false,

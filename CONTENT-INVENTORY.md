@@ -4,6 +4,19 @@ Captured from the legacy static site before redesign. Everything factual here is
 carried into the Next.js rebuild. Nothing in this file is invented — each row
 traces back to `legacy/index.html`.
 
+> **This is a historical record and is deliberately not updated.**
+> It documents the site *as it was* under the Beyond Fitness name, which is
+> what makes it useful as an audit trail. The business was rebranded to
+> **Beyond Limit** (*a doc run gym*) in 2026; every brand name, title and
+> canonical URL below is therefore superseded.
+>
+> For the current brand, copy and contact details, see
+> [`lib/site.ts`](lib/site.ts) — the single source of truth — and
+> [`README.md`](README.md).
+>
+> The underlying facts are unchanged by the rename: same founder, address,
+> phone number, hours, services, facility and Instagram handles.
+
 ---
 
 ## 1. Business identity

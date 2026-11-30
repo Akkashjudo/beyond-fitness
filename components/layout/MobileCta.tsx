@@ -8,7 +8,7 @@ import {
 } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { contact } from "@/lib/site";
+import { contact, site } from "@/lib/site";
 
 /**
  * A single thin action bar, phones only.
@@ -47,8 +47,7 @@ export function MobileCta() {
   const evaluate = useCallback((y: number) => {
     const pastHero = y > 640;
     // Hide as soon as the bottom of the viewport reaches the contact section.
-    const reachedContact =
-      y + window.innerHeight > contactTop.current + 240;
+    const reachedContact = y + window.innerHeight > contactTop.current + 240;
     setShow(pastHero && !reachedContact);
   }, []);
 
@@ -63,7 +62,7 @@ export function MobileCta() {
     <AnimatePresence>
       {show ? (
         <motion.div
-          className="fixed inset-x-0 bottom-0 z-80 border-t border-[color:var(--color-rule-ink)] bg-ink/95 backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-80 border-t border-[color:var(--color-rule-soft)] bg-void/95 backdrop-blur-xl lg:hidden"
           initial={{ y: "100%" }}
           animate={{ y: "0%" }}
           exit={{ y: "100%" }}
@@ -72,7 +71,7 @@ export function MobileCta() {
           <div className="flex items-stretch gap-3 px-[var(--gutter)] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <a
               href="#contact"
-              className="flex min-h-12 flex-1 items-center justify-center rounded-[2px] bg-bone px-5 text-[0.8125rem] font-medium text-ink"
+              className="flex min-h-12 flex-1 items-center justify-center rounded-[2px] bg-pink px-5 text-[0.8125rem] font-medium text-white"
             >
               Book a Consultation
             </a>
@@ -80,8 +79,8 @@ export function MobileCta() {
               href={contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Message Beyond Fitness on WhatsApp"
-              className="flex min-h-12 w-12 shrink-0 items-center justify-center rounded-[2px] border border-[color:var(--color-rule-ink)] text-on-ink"
+              aria-label={`Message ${site.name} on WhatsApp`}
+              className="flex min-h-12 w-12 shrink-0 items-center justify-center rounded-[2px] border border-[color:var(--color-rule)] text-paper"
             >
               <MessageCircle aria-hidden className="size-[1.125rem]" />
             </a>

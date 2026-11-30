@@ -1,8 +1,13 @@
 /**
- * Single source of truth for every piece of Beyond Fitness content.
+ * Single source of truth for every piece of Beyond Limit content.
  *
  * Everything here traces back to the legacy site (see CONTENT-INVENTORY.md).
- * Nothing factual — no stat, service, credential or contact detail — is invented.
+ * Nothing factual — no stat, service, credential or contact detail — is
+ * invented. The 2026 rebrand renamed Beyond Fitness to Beyond Limit; the
+ * business, address, phone number and people are unchanged.
+ *
+ * NOTE: "Beyond Doc" is NOT a stale brand reference — it is physically cast
+ * into the dumbbells in /media/dumbbells.jpg. It stays as written.
  */
 
 /**
@@ -11,18 +16,19 @@
  * beyondfitness.in is in DNS but has no A record, so it currently serves
  * nothing — pointing canonical tags and OG images at it would break every
  * shared link preview. Default to the origin that is actually live, and
- * override it the moment the custom domain is attached to the Vercel project:
+ * override it the moment a custom domain is attached to the Vercel project:
  *
  *   Vercel → Settings → Environment Variables
- *   NEXT_PUBLIC_SITE_URL = https://beyondfitness.in
+ *   NEXT_PUBLIC_SITE_URL = https://beyondlimit.in
  */
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://beyond-fitness-three.vercel.app";
 
 export const site = {
-  name: "Beyond Fitness",
-  legalName: "Beyond Fitness Lifestyle Centre",
-  tagline: "Doctor-Led Fitness · Chennai",
+  name: "Beyond Limit",
+  legalName: "Beyond Limit Lifestyle Centre",
+  tagline: "a doc run gym",
+  position: "Doctor-Led Fitness · Chennai",
   url: SITE_URL,
   locality: "Nungambakkam, Chennai",
 } as const;
@@ -48,7 +54,7 @@ export const contact = {
   directionsHref:
     "https://www.google.com/maps/dir/?api=1&destination=" +
     encodeURIComponent(
-      "Beyond Fitness, 19 Kodambakkam High Road, Tirumurthy Nagar, Nungambakkam, Chennai 600034",
+      "Beyond Limit, 19 Kodambakkam High Road, Tirumurthy Nagar, Nungambakkam, Chennai 600034",
     ),
   mapEmbed:
     "https://www.google.com/maps?q=" +
@@ -82,7 +88,7 @@ export const method = [
     lede: "We start with data, not assumptions.",
     body: "Comprehensive diagnostics establish your baseline — metabolism, hormones and deficiencies — before a single session is programmed.",
     image: "/media/lobby.jpg",
-    alt: "The Beyond Fitness reception and lobby",
+    alt: "The Beyond Limit reception and lobby",
     position: "30% 55%",
   },
   {
@@ -91,7 +97,7 @@ export const method = [
     lede: "A physician reads your results.",
     body: "One-to-one with Dr. Ram Niranjan. Your history, your lifestyle and your goals are interpreted through a clinical lens.",
     image: "/media/founder.jpg",
-    alt: "Dr. Ram Niranjan, founder of Beyond Fitness",
+    alt: "Dr. Ram Niranjan, founder of Beyond Limit",
     position: "58% 20%",
   },
   {
@@ -109,7 +115,7 @@ export const method = [
     lede: "Supported on and off the floor.",
     body: "Train in-house with professional coaches, and carry continuous remote programming and check-ins wherever you are.",
     image: "/media/training-floor.jpg",
-    alt: "The open training floor at Beyond Fitness",
+    alt: "The open training floor at Beyond Limit",
     position: "48% 50%",
   },
   {
@@ -118,7 +124,7 @@ export const method = [
     lede: "Progress you can prove.",
     body: "Bloodwork is re-tested and the plan is adjusted against real numbers. Then the cycle begins again.",
     image: "/media/strength-floor.jpg",
-    alt: "Plate-loaded strength equipment at Beyond Fitness",
+    alt: "Plate-loaded strength equipment at Beyond Limit",
     position: "42% 50%",
   },
 ] as const;
@@ -130,7 +136,7 @@ export const services = [
     summary:
       "The flagship protocol — diagnostics, consultation, plan, coaching and quarterly review, run as one continuous programme.",
     image: "/media/entrance.jpg",
-    alt: "The entrance corridor at Beyond Fitness",
+    alt: "The entrance corridor at Beyond Limit",
     featured: true,
   },
   {
@@ -166,7 +172,7 @@ export const services = [
     summary:
       "Evidence-based meal architecture built around your bloodwork — and around how you actually eat.",
     image: "/media/lobby.jpg",
-    alt: "Beyond Fitness lobby",
+    alt: "Beyond Limit lobby",
   },
   {
     title: "Medical Lifestyle Coaching",
@@ -193,11 +199,11 @@ export const services = [
 
 export const founder = {
   name: "Dr. Ram Niranjan",
-  role: "Founder · Beyond Fitness Lifestyle Centre",
+  role: "Founder · Beyond Limit Lifestyle Centre",
   credentials: ["M.B.B.S", "Fitness Specialist", "Nutrition Consultant"],
   body: [
     "A practising medical doctor who works across two disciplines that rarely meet: clinical medicine and scientific fitness.",
-    "Every programme at Beyond carries his clinical oversight — grounded in bloodwork, evidence and individualised exercise science rather than generic training scripts.",
+    "Every programme at Beyond Limit carries his clinical oversight — grounded in bloodwork, evidence and individualised exercise science rather than generic training scripts.",
   ],
   quote:
     "Fitness isn't a six-week season. It's a clinical decision your body makes for life — when the programme is built right.",
@@ -300,8 +306,8 @@ export const testimonials = [
 
 export const faqs = [
   {
-    q: "What makes Beyond a doctor-run gym?",
-    a: "Beyond is founded and clinically supervised by Dr. Ram Niranjan, a practising medical doctor. Diagnostics, nutrition and training are reviewed under medical protocol rather than assembled from generic training scripts.",
+    q: "What makes Beyond Limit a doctor-run gym?",
+    a: "Beyond Limit is founded and clinically supervised by Dr. Ram Niranjan, a practising medical doctor. Diagnostics, nutrition and training are reviewed under medical protocol rather than assembled from generic training scripts.",
   },
   {
     q: "Is blood analysis included in the programme?",
@@ -331,7 +337,18 @@ export const goals = [
   "General Enquiry",
 ] as const;
 
-export const marquee = [
+/** Brand phrases — the display row of the marquee. */
+export const marqueeBrand = [
+  "GO BEYOND",
+  "TRAIN WITH PURPOSE",
+  "SCIENCE-LED FITNESS",
+  "MOVE BETTER",
+  "BUILD STRENGTH",
+  "BEYOND LIMIT",
+] as const;
+
+/** Verified credibility claims — the counter-scrolling technical row. */
+export const marqueeProof = [
   "Doctor Supervised",
   "Evidence-Based",
   "Personalised Plans",

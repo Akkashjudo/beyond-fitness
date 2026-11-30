@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { FadeUp, LineReveal } from "@/components/motion";
+import { FadeUp, LineReveal, RuleWipe } from "@/components/motion";
 
 /**
- * The recurring section masthead: a hairline rule, a numbered mono label
- * pinned to the left margin, an editorial serif headline, and an optional
- * lede set in the right column.
+ * The recurring section masthead: a hairline rule that draws itself in, a
+ * numbered mono label pinned to the left margin, an athletic headline, and an
+ * optional lede set in the right column.
  *
  * The rule + margin label is what keeps the page reading as a document rather
  * than a stack of centred hero blocks.
@@ -15,32 +15,24 @@ export function SectionHeader({
   eyebrow,
   title,
   lede,
-  onInk = false,
   className,
   align = "split",
 }: {
   index?: string;
   eyebrow: string;
   /** Pass an array to author the line breaks; each line reveals in sequence. */
-  title: string[];
+  title: ReactNode[];
   lede?: ReactNode;
-  onInk?: boolean;
   className?: string;
   align?: "split" | "stack";
 }) {
   return (
-    <div
-      className={cn(
-        "border-t pt-6 md:pt-8",
-        onInk
-          ? "border-[color:var(--color-rule-ink)]"
-          : "border-[color:var(--color-rule)]",
-        className,
-      )}
-    >
+    <div className={className}>
+      <RuleWipe />
+
       <div
         className={cn(
-          "grid gap-x-10 gap-y-6",
+          "grid gap-x-10 gap-y-6 pt-6 md:pt-8",
           align === "split"
             ? "lg:grid-cols-12"
             : "lg:grid-cols-[auto_1fr] lg:items-baseline",
@@ -50,29 +42,23 @@ export function SectionHeader({
         <FadeUp
           y={12}
           className={cn(
-            "eyebrow flex items-center gap-3",
-            onInk ? "text-on-ink-mute" : "text-faint",
+            "eyebrow flex items-center gap-3 text-dim",
             align === "split" && "lg:col-span-12",
           )}
         >
-          {index ? (
-            <span className={onInk ? "text-crimson-lift" : "text-crimson"}>
-              {index}
-            </span>
-          ) : null}
+          {index ? <span className="text-pink">{index}</span> : null}
           <span>{eyebrow}</span>
         </FadeUp>
 
         {/* Headline */}
         <h2
           className={cn(
-            "display text-[length:var(--step-h2)]",
-            onInk ? "text-on-ink" : "text-ink",
+            "display text-[length:var(--step-h2)] text-chalk",
             align === "split" ? "lg:col-span-7" : "max-w-[18ch]",
           )}
         >
           {title.map((line, i) => (
-            <LineReveal key={line} delay={i * 0.08}>
+            <LineReveal key={i} delay={i * 0.08}>
               {line}
             </LineReveal>
           ))}
@@ -84,7 +70,6 @@ export function SectionHeader({
             delay={0.15}
             className={cn(
               "lede",
-              onInk && "text-on-ink-mute",
               align === "split" &&
                 "lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-1",
             )}

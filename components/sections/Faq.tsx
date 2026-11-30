@@ -20,12 +20,17 @@ export function Faq() {
   const baseId = useId();
 
   return (
-    <section id="faq" className="section-y bg-bone">
+    <section id="faq" className="section-y bg-void">
       <div className="shell">
         <SectionHeader
           index="07"
           eyebrow="Questions"
-          title={["Before you", "book."]}
+          title={[
+            "Before you",
+            <>
+              <span className="editorial text-pink">book.</span>
+            </>,
+          ]}
         />
 
         <div className="mt-12 lg:mt-16 lg:max-w-[62rem]">
@@ -38,8 +43,15 @@ export function Faq() {
               <FadeUp
                 key={faq.q}
                 delay={i * 0.04}
-                className="border-t border-[color:var(--color-rule)] last:border-b"
+                className="relative border-t border-[color:var(--color-rule-soft)] last:border-b"
               >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-0 left-0 h-px w-full origin-left bg-pink transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isOpen ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
                 <h3>
                   <button
                     type="button"
@@ -55,12 +67,19 @@ export function Faq() {
                       aria-hidden
                       className={cn(
                         "eyebrow shrink-0 pt-1.5 transition-colors duration-300",
-                        isOpen ? "text-crimson" : "text-faint",
+                        isOpen ? "text-pink" : "text-dim",
                       )}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="display flex-1 text-[length:var(--step-h3)] text-ink">
+                    <span
+                      className={cn(
+                        "display flex-1 text-[length:var(--step-h3)] transition-colors duration-300",
+                        isOpen
+                          ? "text-chalk"
+                          : "text-paper/80 group-hover:text-chalk",
+                      )}
+                    >
                       {faq.q}
                     </span>
                     {/* plus → minus */}
@@ -68,11 +87,16 @@ export function Faq() {
                       aria-hidden
                       className="relative mt-2 block size-3.5 shrink-0"
                     >
-                      <span className="absolute top-1/2 left-0 block h-px w-full -translate-y-1/2 bg-ink" />
                       <span
                         className={cn(
-                          "absolute top-1/2 left-0 block h-px w-full -translate-y-1/2 bg-ink transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                          isOpen ? "rotate-0" : "rotate-90",
+                          "absolute top-1/2 left-0 block h-px w-full -translate-y-1/2 transition-colors duration-300",
+                          isOpen ? "bg-pink" : "bg-paper",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "absolute top-1/2 left-0 block h-px w-full -translate-y-1/2 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                          isOpen ? "rotate-0 bg-pink" : "rotate-90 bg-paper",
                         )}
                       />
                     </span>
@@ -91,7 +115,7 @@ export function Faq() {
                       transition={{ duration: 0.42, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pt-1 pb-7 pl-[2.75rem] text-body/90">
+                      <p className="max-w-[62ch] pt-1 pb-7 pl-[2.75rem] text-ash">
                         {faq.a}
                       </p>
                     </motion.div>

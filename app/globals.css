@@ -1,44 +1,48 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   BEYOND FITNESS — Design System
-   "Clinical Luxury": bone paper, near-black chapters, one surgical accent.
-   Sharp geometry, hairline rules, editorial serif + technical grotesque.
+   BEYOND LIMIT — Design System
+   "Clinical Performance": deep black chapters, one signature pink, chalk and
+   ash typography. Sharp geometry, hairline rules, athletic grotesque headlines
+   with an editorial serif used only as a counterpoint.
    ========================================================================= */
 
 @theme {
-  /* --- Surfaces ------------------------------------------------------- */
-  --color-bone: #f2efe9; /* primary canvas — warm plaster */
-  --color-paper: #faf8f4; /* raised light surface */
-  --color-linen: #e8e4db; /* recessed light surface */
-  --color-ink: #0b0b0d; /* near-black chapters */
-  --color-ink-soft: #141417;
-  --color-graphite: #2a2a2f;
+  /* --- Surfaces (dark-first) ------------------------------------------ */
+  --color-void: #050507; /* page floor — the deepest black */
+  --color-ink: #0a0a0c; /* primary section surface */
+  --color-carbon: #101014; /* raised surface — cards, panels */
+  --color-slate: #16161b; /* hover / recessed */
+  --color-steel: #1f1f27; /* strongest hairline before it becomes a fill */
 
-  /* --- Type colours --------------------------------------------------- */
-  --color-body: #3d3a35; /* body copy on bone */
-  /* Both clear 4.5:1 on bone AND on linen — `faint` carries every eyebrow
-     label on the site, so it cannot be a decorative grey. */
-  --color-mute: #5f594f; /* secondary — 6.0:1 on bone */
-  --color-faint: #6b6456; /* tertiary — 5.1:1 on bone, 4.6:1 on linen */
-  --color-on-ink: #f2efe9;
-  --color-on-ink-mute: #9b968d;
+  /* --- Type colours ---------------------------------------------------
+     Every value below is measured against --color-void (#050507).
+     chalk 20.4:1 · paper 16.8:1 · ash 8.6:1 · dim 5.5:1 — all clear AA,
+     `dim` included, because it carries every eyebrow label on the site. */
+  --color-chalk: #ffffff;
+  --color-paper: #edebe7; /* body copy — warm white, not clinical #fff */
+  --color-ash: #a8a49d; /* secondary */
+  --color-dim: #85817a; /* tertiary — labels, meta */
 
-  /* --- Accent — sampled from the facility's own lighting -------------- */
-  --color-crimson: #be1e4d; /* on light. 5.3:1 on bone */
-  --color-crimson-lift: #e8517d; /* on dark */
-  --color-brass: #b49b6c; /* from the brass ceiling + dumbbells */
+  /* --- Accent — the signature pink, preserved from the original brand --
+     #FF1A6E measures 5.45:1 on void, so it is legible as text and not only
+     as decoration. The logo asset renders in its own native #FC027B; the two
+     never sit adjacent at a size where the 8° hue difference reads. */
+  --color-pink: #ff1a6e;
+  --color-pink-soft: #ff5c95;
+  --color-pink-deep: #c8155a;
+  --color-pink-logo: #fc027b;
 
   /* --- Rules ---------------------------------------------------------- */
-  --color-rule: rgba(11, 11, 13, 0.14);
-  --color-rule-soft: rgba(11, 11, 13, 0.08);
-  --color-rule-ink: rgba(242, 239, 233, 0.16);
-  --color-rule-ink-soft: rgba(242, 239, 233, 0.08);
+  --color-rule: rgba(237, 235, 231, 0.12);
+  --color-rule-soft: rgba(237, 235, 231, 0.07);
+  --color-rule-strong: rgba(237, 235, 231, 0.2);
 
   /* --- Type ----------------------------------------------------------- */
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-editorial: var(--font-instrument), Georgia, "Times New Roman", serif;
 
   /* --- Motion --------------------------------------------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,16 +59,16 @@
   --step-eyebrow: 0.6875rem;
   --step-body: clamp(0.9375rem, 0.9rem + 0.16vw, 1.0625rem);
   --step-lede: clamp(1.0625rem, 0.98rem + 0.38vw, 1.3125rem);
-  --step-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --step-h2: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
-  --step-h1: clamp(2.375rem, 1.55rem + 3.3vw, 4.25rem);
-  --step-hero: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+  --step-h3: clamp(1.3125rem, 1.15rem + 0.64vw, 1.75rem);
+  --step-h2: clamp(1.9375rem, 1.38rem + 2.2vw, 3.125rem);
+  --step-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --step-hero: clamp(2.875rem, 1.5rem + 5.4vw, 5.75rem);
 
   --header-h: 4.5rem;
   --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
-  --section-y: clamp(4.5rem, 2.5rem + 8vw, 9rem);
+  --section-y: clamp(5rem, 2.8rem + 8.5vw, 9.5rem);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @media (min-width: 1024px) {
@@ -85,12 +89,13 @@
     scroll-behavior: smooth;
     /* clip (not hidden) so position:sticky keeps working */
     overflow-x: clip;
+    background: var(--color-void);
   }
 
   body {
     margin: 0;
-    background: var(--color-bone);
-    color: var(--color-body);
+    background: var(--color-void);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     font-size: var(--step-body);
     line-height: 1.6;
@@ -124,19 +129,15 @@
   }
 
   ::selection {
-    background: var(--color-crimson);
+    background: var(--color-pink);
     color: #fff;
   }
 
   /* Focus: visible, on-brand, never removed */
   :focus-visible {
-    outline: 2px solid var(--color-crimson);
+    outline: 2px solid var(--color-pink);
     outline-offset: 3px;
     border-radius: 1px;
-  }
-
-  .on-ink :focus-visible {
-    outline-color: var(--color-crimson-lift);
   }
 
   /* Native form controls inherit the type system */
@@ -146,6 +147,13 @@
   button {
     font: inherit;
     color: inherit;
+  }
+
+  /* The select menu itself is painted by the OS — without this it renders as
+     black-on-black on Windows and the options are invisible. */
+  select option {
+    background: var(--color-carbon);
+    color: var(--color-paper);
   }
 }
 
@@ -173,11 +181,30 @@
 /* ---------------------------------------------------------------------------
    Type primitives
    ------------------------------------------------------------------------ */
+
+/* The headline voice: tight athletic grotesque. Optical tracking tightens as
+   the size grows, which is what keeps big type from looking blown-up. */
 @utility display {
   font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+/* The counterpoint. Used only in italic, only for one phrase at a time —
+   it is what stops the page reading as another all-grotesque gym template. */
+@utility editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.01em;
 }
 
 @utility eyebrow {
@@ -189,11 +216,10 @@
   line-height: 1;
 }
 
-/* Tight tracked-out grotesque — the "performance" voice that keeps the serif
-   from drifting into spa/skincare territory. */
+/* Tracked-out grotesque for numbers, stats and the footer wordmark. */
 @utility structural {
-  font-family: var(--font-sans);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.02;
   text-transform: uppercase;
@@ -202,14 +228,16 @@
 @utility lede {
   font-size: var(--step-lede);
   line-height: 1.55;
-  color: var(--color-mute);
+  color: var(--color-ash);
   max-width: 46ch;
 }
 
 /* ---------------------------------------------------------------------------
-   Film grain — a flat noise wash. Masks upscaling softness in the photography
-   (no source image is wider than 1600px) and gives flat areas some tooth.
+   Surface treatments
    ------------------------------------------------------------------------ */
+
+/* Film grain — masks upscaling softness in the photography (no source image
+   is wider than 1600px) and gives flat black areas some tooth. */
 @utility grain {
   position: relative;
 
@@ -219,10 +247,56 @@
     inset: 0;
     pointer-events: none;
     z-index: 2;
-    opacity: 0.42;
+    opacity: 0.3;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     background-size: 140px 140px;
+  }
+}
+
+/* A technical measuring grid, faded out towards the edges. Reads as clinical
+   instrumentation rather than as decoration. */
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, var(--color-rule-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule-soft) 1px, transparent 1px);
+  background-size: 5.5rem 5.5rem;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 40%,
+    #000 20%,
+    transparent 78%
+  );
+}
+
+/* A card that lifts out of the black: a hair of light at the top edge, a
+   hairline border, and a pink wash that fades in on hover. */
+@utility panel {
+  position: relative;
+  background: var(--color-carbon);
+  border: 1px solid var(--color-rule-soft);
+  transition:
+    border-color 0.5s var(--ease-editorial),
+    background-color 0.5s var(--ease-editorial);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-rule-strong),
+      transparent
+    );
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background: var(--color-slate);
+    border-color: var(--color-rule);
   }
 }
 
@@ -265,6 +339,24 @@
   }
 }
 
+/* Fade a horizontal rail out at both ends instead of cutting it off. */
+@utility edge-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
+}
+
 /* ---------------------------------------------------------------------------
    Hero entrance, in CSS rather than JS.
 
@@ -299,7 +391,7 @@
 }
 
 @utility unmask {
-  animation: unmask 0.72s var(--ease-editorial) both;
+  animation: unmask 0.78s var(--ease-editorial) both;
   animation-delay: var(--d, 0ms);
 }
 
@@ -320,6 +412,33 @@
   to {
     transform: translate3d(-50%, 0, 0);
   }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* A slow pink bloom, used behind a couple of sections so the black has depth
+   without reaching for a gradient mesh. */
+@keyframes bloom {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -2%, 0) scale(1.08);
+  }
+}
+
+@utility bloom {
+  animation: bloom 14s ease-in-out infinite;
 }
 
 /* ---------------------------------------------------------------------------

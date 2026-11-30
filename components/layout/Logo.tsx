@@ -1,12 +1,17 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * The Beyond monogram, rendered as a CSS mask filled with `currentColor`.
+ * The Beyond Limit monogram.
  *
- * A mask (rather than two cross-fading <img>s) means the mark inherits and
- * smoothly transitions its colour along with the header text — one asset,
- * no swap flicker, and it stays crisp against both the dark hero and the
- * bone header.
+ * Rendered as a CSS mask filled with `currentColor` rather than as an <img>:
+ * the mark then inherits and smoothly transitions its colour with the text
+ * beside it (pink in the header, chalk inside a pink button), from one asset,
+ * with no swap flicker. The mask is cut straight from the supplied logo —
+ * the glyph is never redrawn, recoloured in place, or re-proportioned.
+ *
+ * `mark.png` is padded to a square, so every consumer can size it with a
+ * single `size-*` and trust the optical centre.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -28,17 +33,21 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Monogram + typeset wordmark, used in the header and mobile menu.
+ * Monogram + horizontal wordmark, for the header and mobile menu.
  *
- * The two stacked words are decorative: read as text they concatenate to
- * "BeyondFitness", which can never match a containing link's accessible name.
- * So the visual lockup is hidden from assistive tech and a single clean label
- * is exposed instead.
+ * The supplied logo is a stacked lockup — far too tall for a 72px header bar —
+ * so the header uses the mark with the wordmark typeset beside it, matching
+ * the lockup's own letterforms (heavy geometric caps, widely tracked
+ * secondary line). The true stacked lockup is used at full size in the footer.
+ *
+ * Read as text the three stacked words concatenate to "BeyondLimita doc run
+ * gym", which can never match a containing link's accessible name. So the
+ * visual lockup is hidden from assistive tech and one clean label is exposed.
  */
 export function Wordmark({
   className,
   markClassName,
-  label = "Beyond Fitness",
+  label = "Beyond Limit — a doc run gym",
 }: {
   className?: string;
   markClassName?: string;
@@ -47,15 +56,42 @@ export function Wordmark({
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span className="sr-only">{label}</span>
-      <LogoMark className={cn("size-8 shrink-0", markClassName)} />
+      <LogoMark className={cn("size-9 shrink-0", markClassName)} />
       <span aria-hidden className="flex flex-col leading-none">
-        <span className="structural text-[0.9375rem] leading-none">
-          Beyond
+        <span className="structural text-[1.0625rem] leading-none font-bold">
+          BEYOND
         </span>
-        <span className="eyebrow mt-1 text-[0.5625rem] opacity-60">
-          Fitness
+        <span className="mt-[0.3rem] font-mono text-[0.5rem] leading-none font-medium tracking-[0.42em] opacity-70">
+          LIMIT
         </span>
       </span>
     </span>
+  );
+}
+
+/**
+ * The supplied stacked lockup, unmodified, at its native proportions.
+ * Used where there is vertical room to show the logo as drawn — the footer
+ * and the 404 page.
+ */
+export function LogoLockup({
+  className,
+  width = 232,
+  priority = false,
+}: {
+  className?: string;
+  width?: number;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src="/media/logo-lockup.png"
+      alt="Beyond Limit — a doc run gym"
+      width={width}
+      // Native lockup is 1024 × 931.
+      height={Math.round((width * 931) / 1024)}
+      priority={priority}
+      className={cn("h-auto", className)}
+    />
   );
 }

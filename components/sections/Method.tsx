@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { method } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { FadeUp, LineReveal } from "@/components/motion";
+import { FadeUp, LineReveal, RuleWipe } from "@/components/motion";
+import { Glow } from "@/components/ui/Glow";
 
 /**
  * The signature section.
@@ -15,29 +16,36 @@ import { FadeUp, LineReveal } from "@/components/motion";
  * of the viewport swaps the photograph and lights its own row.
  *
  * Mobile: the same five stages as a plain vertical timeline — the sticky
- * choreography would fight the small viewport, and the brief asked for a
- * simple timeline there.
+ * choreography would fight the small viewport.
+ *
+ * The section sits on `ink` rather than `void` so it lifts a step out of the
+ * sections either side of it without needing a border to say so.
  */
 export function Method() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="method" className="on-ink section-y grain bg-ink text-on-ink">
+    <section
+      id="method"
+      className="section-y grain relative isolate overflow-hidden bg-ink"
+    >
+      <Glow at="12% 30%" size="48% 60%" intensity={0.1} />
+
       <div className="shell">
         {/* ---------------- Masthead ---------------- */}
-        <div className="border-t border-[color:var(--color-rule-ink)] pt-6 md:pt-8">
-          <FadeUp y={12} className="eyebrow flex items-center gap-3 text-on-ink-mute">
-            <span className="text-crimson-lift">02</span>
+        <div>
+          <RuleWipe />
+          <FadeUp y={12} className="eyebrow mt-6 flex items-center gap-3 text-dim md:mt-8">
+            <span className="text-pink">02</span>
             <span>The Beyond Method</span>
           </FadeUp>
-          <h2 className="display mt-6 max-w-[16ch] text-[length:var(--step-h2)] text-on-ink">
-            {["Five stages.", "One continuous loop."].map((line, i) => (
-              <LineReveal key={line} delay={i * 0.08}>
-                {line}
-              </LineReveal>
-            ))}
+          <h2 className="display mt-6 max-w-[16ch] text-[length:var(--step-h2)] text-chalk">
+            <LineReveal>Five stages.</LineReveal>
+            <LineReveal delay={0.08}>
+              One <span className="editorial text-pink">continuous loop.</span>
+            </LineReveal>
           </h2>
-          <FadeUp delay={0.15} className="lede mt-6 text-on-ink-mute">
+          <FadeUp delay={0.15} className="lede mt-6">
             Every member moves through the same protocol — and comes out with a
             plan no one else is following.
           </FadeUp>
@@ -47,7 +55,7 @@ export function Method() {
         <div className="mt-16 hidden gap-x-14 lg:grid lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="sticky top-[calc(var(--header-h)+3rem)]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-ink-soft">
+              <div className="relative aspect-[4/5] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon">
                 {method.map((stage, i) => (
                   <motion.div
                     key={stage.n}
@@ -72,8 +80,15 @@ export function Method() {
                 ))}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/70 via-transparent to-transparent"
                 />
+                {/* The stage number, set large over the photograph's foot. */}
+                <span
+                  aria-hidden
+                  className="display-xl absolute bottom-4 left-5 text-[4rem] leading-none text-chalk/90 mix-blend-overlay"
+                >
+                  {method[active]?.n}
+                </span>
               </div>
 
               {/* Progress rail */}
@@ -83,12 +98,15 @@ export function Method() {
                     key={stage.n}
                     className={cn(
                       "h-px flex-1 transition-colors duration-500",
-                      i <= active ? "bg-crimson-lift" : "bg-[color:var(--color-rule-ink)]",
+                      i <= active
+                        ? "bg-pink"
+                        : "bg-[color:var(--color-rule)]",
                     )}
                   />
                 ))}
-                <span className="eyebrow ml-3 shrink-0 text-on-ink-mute">
-                  {method[active]?.n} / {method.length.toString().padStart(2, "0")}
+                <span className="eyebrow ml-3 shrink-0 text-dim">
+                  {method[active]?.n} /{" "}
+                  {method.length.toString().padStart(2, "0")}
                 </span>
               </div>
             </div>
@@ -96,12 +114,22 @@ export function Method() {
 
           <ol className="lg:col-span-6 lg:col-start-7">
             {method.map((stage, i) => (
-              <Stage key={stage.n} index={i} onActive={setActive} active={active === i}>
-                <div className="flex gap-6 border-t border-[color:var(--color-rule-ink)] py-14 xl:gap-8">
+              <Stage key={stage.n} index={i} onActive={setActive}>
+                <div className="relative flex gap-6 border-t border-[color:var(--color-rule-soft)] py-14 xl:gap-8">
+                  {/* Active marker: a pink rule that grows along the row's
+                      top edge, so the eye can find the live stage without
+                      relying on the text colour change alone. */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-0 left-0 h-px origin-left bg-pink transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      active === i ? "w-full scale-x-100" : "w-full scale-x-0",
+                    )}
+                  />
                   <span
                     className={cn(
                       "eyebrow shrink-0 pt-2 transition-colors duration-500",
-                      active === i ? "text-crimson-lift" : "text-on-ink-mute/60",
+                      active === i ? "text-pink" : "text-dim/70",
                     )}
                   >
                     {stage.n}
@@ -110,24 +138,23 @@ export function Method() {
                     <h3
                       className={cn(
                         "display text-[length:var(--step-h3)] transition-colors duration-500",
-                        active === i ? "text-on-ink" : "text-on-ink/60",
+                        active === i ? "text-chalk" : "text-paper/45",
                       )}
                     >
                       {stage.title}
                     </h3>
                     <p
                       className={cn(
-                        "mt-2 text-[1.0625rem] italic transition-colors duration-500",
-                        active === i ? "text-crimson-lift" : "text-on-ink-mute",
+                        "editorial mt-2 text-[1.125rem] transition-colors duration-500",
+                        active === i ? "text-pink" : "text-ash/70",
                       )}
-                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {stage.lede}
                     </p>
                     <p
                       className={cn(
                         "mt-4 max-w-[46ch] transition-colors duration-500",
-                        active === i ? "text-on-ink-mute" : "text-on-ink-mute/85",
+                        active === i ? "text-ash" : "text-ash/65",
                       )}
                     >
                       {stage.body}
@@ -152,22 +179,19 @@ export function Method() {
               {i < method.length - 1 ? (
                 <span
                   aria-hidden
-                  className="absolute top-6 bottom-0 left-[0.3125rem] w-px bg-[color:var(--color-rule-ink)]"
+                  className="absolute top-6 bottom-0 left-[0.3125rem] w-px bg-[color:var(--color-rule)]"
                 />
               ) : null}
-              <span className="relative mt-[0.4rem] block size-2.5 shrink-0 rotate-45 bg-crimson-lift" />
+              <span className="relative mt-[0.4rem] block size-2.5 shrink-0 rotate-45 bg-pink" />
               <div className="min-w-0">
-                <span className="eyebrow text-on-ink-mute">{stage.n}</span>
-                <h3 className="display mt-2 text-[length:var(--step-h3)] text-on-ink">
+                <span className="eyebrow text-dim">{stage.n}</span>
+                <h3 className="display mt-2 text-[length:var(--step-h3)] text-chalk">
                   {stage.title}
                 </h3>
-                <p
-                  className="mt-1.5 text-[1rem] text-crimson-lift italic"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
+                <p className="editorial mt-1.5 text-[1.0625rem] text-pink">
                   {stage.lede}
                 </p>
-                <p className="mt-3 text-on-ink-mute">{stage.body}</p>
+                <p className="mt-3 text-ash">{stage.body}</p>
               </div>
             </FadeUp>
           ))}
@@ -188,24 +212,15 @@ function Stage({
   children,
 }: {
   index: number;
-  active: boolean;
   onActive: (i: number) => void;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLLIElement>(null);
-  const reduced = useReducedMotion();
   const inView = useInView(ref, { margin: "-50% 0px -45% 0px" });
 
   useEffect(() => {
     if (inView) onActive(index);
   }, [inView, index, onActive]);
 
-  // With reduced motion the swap still happens — it just is not animated.
-  void reduced;
-
-  return (
-    <li ref={ref}>
-      {children}
-    </li>
-  );
+  return <li ref={ref}>{children}</li>;
 }

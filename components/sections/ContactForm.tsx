@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { contact, goals, whatsappLink } from "@/lib/site";
+import { contact, goals, site, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 
 const field =
-  "w-full border-b border-[color:var(--color-rule)] bg-transparent py-3 text-ink " +
-  "placeholder:text-faint focus:border-crimson focus:outline-none " +
+  "w-full border-b border-[color:var(--color-rule)] bg-transparent py-3 text-paper " +
+  "placeholder:text-dim focus:border-pink focus:outline-none " +
   "transition-colors duration-300";
 
-const label = "eyebrow block text-faint";
+const label = "eyebrow block text-dim";
 
 /**
  * There is no backend on this project, so the enquiry is composed into a
@@ -33,7 +33,7 @@ export function ContactForm() {
     const notes = String(data.get("notes") ?? "").trim();
 
     const message = [
-      "Hi Beyond Fitness, I'd like to book a consultation.",
+      `Hi ${site.name}, I'd like to book a consultation.`,
       "",
       `Name: ${name || "—"}`,
       `Phone: ${phone || "—"}`,
@@ -115,7 +115,7 @@ export function ContactForm() {
           Send on WhatsApp
         </Button>
         <p
-          className="mt-4 text-[0.8125rem] text-mute"
+          className="mt-4 text-[0.8125rem] text-dim"
           aria-live="polite"
           role="status"
         >

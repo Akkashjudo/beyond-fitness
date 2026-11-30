@@ -150,6 +150,33 @@ export function StaggerItem({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  RuleWipe — a hairline that draws itself in from the left                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Used on every section masthead. It is the smallest gesture on the site and
+ * the one that does the most work: it tells you a new chapter has started
+ * before you have read a word of it.
+ */
+export function RuleWipe({ className }: { className?: string }) {
+  const reduced = useReducedMotion();
+
+  return (
+    <motion.span
+      aria-hidden
+      className={cn(
+        "block h-px w-full origin-left bg-[color:var(--color-rule)]",
+        className,
+      )}
+      initial={reduced ? false : { scaleX: 0 }}
+      whileInView={reduced ? undefined : { scaleX: 1 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 1.1, ease: EASE }}
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  LineReveal — type slides up out of a mask                                  */
 /* -------------------------------------------------------------------------- */
 
@@ -172,7 +199,11 @@ export function LineReveal({
   if (reduced) return <span className={cn("block", className)}>{children}</span>;
 
   return (
-    <span className="block overflow-hidden pb-[0.09em]">
+    // The mask has to be taller than the line box or `overflow-hidden` clips
+    // the descenders — the display faces run at line-height 0.92–0.96, which
+    // is tighter than the font's own content area. The negative margin gives
+    // the extra height back to the layout so the leading does not change.
+    <span className="-mb-[0.14em] block overflow-hidden pb-[0.18em]">
       <motion.span
         className={cn("block", className)}
         initial={{ y: "105%" }}
