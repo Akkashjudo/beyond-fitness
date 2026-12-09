@@ -12,6 +12,32 @@ const nextConfig: NextConfig = {
     deviceSizes: [390, 640, 828, 1080, 1200, 1440, 1920],
     imageSizes: [128, 256, 384],
   },
+
+  /**
+   * The hero assets are the only images the browser fetches directly rather
+   * than through `/_next/image`, because the hero is art-directed and needs
+   * a real <picture>. That route hands out `immutable` for a year; raw files
+   * in `public/` get Vercel's default of `max-age=0, must-revalidate`, so
+   * without this the LCP image is the one picture on the site that costs a
+   * round trip on every repeat visit.
+   *
+   * A day of hard caching rather than a year: the filenames carry a width,
+   * not a content hash, so re-cutting the crops reuses the same names. A
+   * returning visitor should not be stuck with last month's hero.
+   */
+  async headers() {
+    return [
+      {
+        source: "/media/:file(hero-[^/]*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
