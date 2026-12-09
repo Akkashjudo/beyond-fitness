@@ -119,7 +119,10 @@ components/
   ui/           Button, SectionHeader, ProofBand, Icons, SpotlightCard,
                 Lightbox, ScrollProgress
 lib/site.ts     every piece of copy, contact detail and asset path
-public/media/   processed imagery
+public/media/   processed imagery, plus the generated hero set
+                (hero-wide-*/hero-tall-* in AVIF + WebP, JPEG floor).
+                cable-station.jpg is referenced by no component — it is
+                the original the hero crops are cut from. Do not delete.
 docs/           before/after reference
 legacy/         the original static site, untouched
 ```
@@ -128,6 +131,33 @@ legacy/         the original static site, untouched
 components.
 
 ## Things worth knowing before you edit
+
+**The hero is the one place that does not use `next/image`.**
+`next/image` cannot art-direct: there is no way to say *this crop below
+`md`, that crop above it*. Every frame we have of this facility is a 3:2
+interior, and a 3:2 interior forced into a phone's 9:19 viewport is a 60%
+amputation — that is what made the old mobile hero unreadable. So the hero
+is a hand-built `<picture>`: two crops cut from the same original
+(`cable-station.jpg`), AVIF then WebP then a JPEG floor, three widths each.
+Exactly one file is fetched, the preload scanner finds it in the initial
+HTML, and nothing waits on hydration. `no-img-element` does not fire inside
+a `<picture>` — that is the sanctioned escape, not an oversight.
+
+Regenerate the set from the original with the crops recorded in
+`components/sections/Hero.tsx`: wide is `(610, 0, 1616, 1080)`, tall is
+`(640, 0, 1558, 1080)`. **The left edge of the wide crop is not arbitrary.**
+The source wall carries a painted Rocky Balboa quote that runs to x≈600;
+anything left of that drags a ghost of it into the type column, where no
+gradient hides it reliably. Verify with a red-minus-green scan, not by eye —
+pink-on-concrete survives a dark scrim far better than it looks like it will.
+
+**The hero photograph is masked, not covered.**
+The previous hero stacked three scrims across the whole frame so white type
+could sit anywhere on it. That is what turned a good photograph into brown
+sludge. `hero-fade` instead masks the frame away where the type needs the
+space — the pixels that remain are the photograph at full strength. The only
+overlay left is a short wash under the header, where the ceiling light strips
+would otherwise take the nav links down to roughly 2:1.
 
 **A visible label and a different `aria-label` is a bug, not belt-and-braces.**
 The header logo had `aria-label="Beyond Limit — back to top"` wrapped around a
@@ -257,33 +287,56 @@ Lighthouse 12 against `next start` on the production build, headless Chrome.
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | **99** | **100** | **100** | **100** |
-| Mobile (simulated 4G) | **93** median of 3 | **100** | **100** | **100** |
+| Desktop | **100** | **100** | **100** | **100** |
+| Mobile (simulated 4G) | **92** — all three runs | **100** | **100** | **100** |
 
 | | LCP | CLS | TBT |
 |---|---|---|---|
-| Desktop | 0.8s | **0** | **0ms** |
-| Mobile | 3.2s | **0** | 40–70ms |
-
-Mobile performance varies 90–93 run to run on a cold edge; take the median.
-The 1616px photography cost nothing measurable against the 1170px set it
-replaced — mobile LCP is dominated by request queueing, not image bytes (the
-hero transfers at 29 KB).
+| Desktop | 0.7s | **0** | **0ms** |
+| Mobile | 3.4s | **0** | 20–30ms |
 
 **Zero failing audits** in accessibility, best-practices or SEO on either
-profile. Mobile LCP is the hero photograph under simulated 4G; the image
-itself is 31 KB, so real-world LCP behind the CDN is lower (the previous
-build measured 3.1s live against 3.3s locally).
+profile.
 
-**Responsive sweep.** `document.scrollWidth === clientWidth` — no horizontal
-overflow — verified at 320, 360, 375, 390, 430, 768, 820, 1024, 1280, 1440,
-1920 and 2560. The only interactive element under 24px is the skip link,
-which is 1×1 until focused and then full size.
+**Read the mobile LCP carefully.** 3.4s is Lighthouse's *simulated* figure;
+the *observed* LCP on the same run is 281ms, equal to FCP — the hero paints
+on the first content paint. The simulator projects the local trace onto its
+own 4G model, and against a local server that projection is pessimistic. The
+number that counts is the live one, which was 2.8s on the previous build.
 
-Also verified: no console errors on a clean load, the gallery dialog opens /
-keyboard-navigates / unmounts / restores focus, the hero heading ramp is
-identical at 1440 and 2560, and the Google Maps embed renders (it was
-blocked in the test browser during the previous pass).
+What the art-directed hero actually changed, from the same audit:
+
+| LCP phase | before | after |
+|---|---|---|
+| Load delay | 0ms | 0ms |
+| **Load time** | **2,142–2,727ms** | **109ms** |
+| Render delay | 215–624ms | 2,843ms |
+
+The hero image now arrives in a tenth of a second instead of two and a half,
+because the phone is sent a 42 KB portrait crop rather than a resized
+landscape frame it throws most of away. The total does not move in the lab —
+the simulator simply re-attributes the time to render delay — but the
+download that dominated the *live* measurement (1,944ms behind the CDN) is
+gone. Re-measure live after deploying rather than trusting the lab here.
+
+Running Lighthouse again with `--throttling.cpuSlowdownMultiplier=1` returns
+the same 3.4s with TBT 0ms, which rules out main-thread work as the cause.
+
+Total page weight 429 KiB, up 13 KiB on the previous build; TBT improved from
+40–70ms to 20–30ms and Speed Index holds at 1.2s.
+
+**Responsive sweep.** `document.scrollWidth <= clientWidth` — no horizontal
+overflow — verified at 320, 390, 480, 640, 768, 834, 1024, 1280, 1440, 1920
+and 2560, and the primary CTA sits above the fold at every one of them except
+320×568, where it is 42px below. The headline sets to 2 lines from 640 to
+768, 3 lines from 1024 up, and 4 only on phones.
+
+Also verified: exactly one hero file fetched per load (Resource Timing, not
+the network panel, which accumulates across reloads); no console errors on a
+clean load; with animations forced off every hero element is `opacity: 1`,
+`transform: none` and full size, so `prefers-reduced-motion` cannot strand
+content; the gallery dialog opens / keyboard-navigates / unmounts / restores
+focus; and the hero heading ramp is identical at 1440 and 2560.
 
 ## Not built, and why
 

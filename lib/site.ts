@@ -131,8 +131,8 @@ export const method = {
       title: "Blood Analysis",
       lede: "Data before assumptions.",
       body: "Comprehensive diagnostics establish your baseline — metabolism, hormones, deficiencies — before a single session is written.",
-      image: "/media/cable-station.jpg",
-      alt: "Weight plates and the cable station on the main floor",
+      image: "/media/floor-overview.jpg",
+      alt: "The main training floor at Beyond Limit",
       position: "55% 50%",
     },
     {

@@ -11,13 +11,13 @@ export function CtaBanner() {
   return (
     <section className="grain relative isolate overflow-hidden bg-void">
       <Image
-        src="/media/cable-station.jpg"
+        src="/media/floor-overview.jpg"
         alt=""
         aria-hidden
         fill
         loading="lazy"
         sizes="100vw"
-        className="-z-20 object-cover [object-position:60%_50%] opacity-28"
+        className="-z-20 object-cover [object-position:50%_52%] opacity-28"
       />
       <div
         aria-hidden
