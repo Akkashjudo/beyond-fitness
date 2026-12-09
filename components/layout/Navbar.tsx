@@ -9,12 +9,12 @@ import { Wordmark } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 /**
- * Sits transparently over the hero, then condenses into a blurred void bar
- * with a hairline underline once the hero is behind you.
+ * Transparent over the hero, then condensing into a blurred void bar with a
+ * hairline underline once the hero is behind you.
  *
- * The link that corresponds to the section you are currently reading carries
- * a pink underline that slides between items — it is a `layoutId`, so motion
- * animates the travel rather than cross-fading two separate rules.
+ * The link for the section you are reading carries a pink underline that
+ * slides between items — a `layoutId`, so motion animates the travel rather
+ * than cross-fading two separate rules.
  */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -23,14 +23,13 @@ export function Navbar() {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 72);
+    setScrolled(y > 64);
     // The observer below only ever SETS an active section — it has nothing to
     // report while you are on the hero, which would otherwise leave whichever
     // section was last read underlined at the top of the page.
     if (y < 200) setActive(null);
   });
 
-  // Which section is currently crossing the upper third of the viewport.
   useEffect(() => {
     const targets = nav
       .map((item) => document.querySelector(item.href))
@@ -45,7 +44,6 @@ export function Navbar() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (hit) setActive(`#${hit.target.id}`);
       },
-      // A thin band near the top: whatever crosses it is what you are reading.
       { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.25, 1] },
     );
 
@@ -60,9 +58,8 @@ export function Navbar() {
           "fixed inset-x-0 top-0 z-100 h-[var(--header-h)]",
           "transition-[background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled
-            ? "border-b border-[color:var(--color-rule-soft)] bg-void/80 backdrop-blur-xl"
+            ? "border-b border-[color:var(--color-rule-soft)] bg-void/85 backdrop-blur-xl"
             : "border-b border-transparent",
-          // While the panel is open the header sits on the panel's own ink
           open && "!border-transparent !bg-transparent !backdrop-blur-none",
         )}
       >
@@ -71,14 +68,11 @@ export function Navbar() {
             href="#top"
             className="shrink-0 text-pink transition-opacity duration-300 hover:opacity-85"
           >
-            <Wordmark
-              label="Beyond Limit — back to top"
-              className="text-pink"
-            />
+            <Wordmark />
           </a>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-9">
               {nav.map((item) => {
                 const isActive = active === item.href;
                 return (
@@ -87,7 +81,7 @@ export function Navbar() {
                       href={item.href}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "block py-2 text-[0.8125rem] tracking-[-0.005em] transition-colors duration-300",
+                        "block py-2 text-[0.8125rem] font-medium transition-colors duration-300",
                         isActive
                           ? "text-chalk"
                           : "text-paper/65 hover:text-paper",
@@ -120,7 +114,7 @@ export function Navbar() {
               className="hidden lg:inline-flex"
               arrow
             >
-              Book a Consultation
+              Book Your Consultation
             </Button>
 
             {/* One control for both states — the two rules rotate into an X

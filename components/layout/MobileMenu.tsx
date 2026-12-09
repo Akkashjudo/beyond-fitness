@@ -107,7 +107,7 @@ export function MobileMenu({
                       delay: reduced ? 0 : 0.2 + i * 0.06,
                     }}
                   >
-                    <span className="eyebrow w-6 shrink-0 text-pink">
+                    <span className="label w-6 shrink-0 text-pink">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="display text-[clamp(1.875rem,10vw,2.75rem)] text-chalk transition-colors duration-300 group-hover:text-pink">
@@ -133,7 +133,7 @@ export function MobileMenu({
               arrow
               className="w-full"
             >
-              Book a Consultation
+              Book Your Consultation
             </Button>
             <div className="grid grid-cols-2 gap-3">
               <Button href={contact.phoneHref} variant="outline">

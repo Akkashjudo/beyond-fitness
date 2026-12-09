@@ -4,11 +4,11 @@ import { FadeUp, LineReveal, RuleWipe } from "@/components/motion";
 
 /**
  * The recurring section masthead: a hairline rule that draws itself in, a
- * numbered mono label pinned to the left margin, an athletic headline, and an
- * optional lede set in the right column.
+ * small label in the left margin, the headline, and an optional lede in the
+ * right column.
  *
- * The rule + margin label is what keeps the page reading as a document rather
- * than a stack of centred hero blocks.
+ * The rule plus margin label is what keeps the page reading as a document
+ * rather than a stack of centred hero blocks.
  */
 export function SectionHeader({
   index,
@@ -20,8 +20,8 @@ export function SectionHeader({
 }: {
   index?: string;
   eyebrow: string;
-  /** Pass an array to author the line breaks; each line reveals in sequence. */
-  title: ReactNode[];
+  /** One entry per visual line; each reveals in sequence. */
+  title: readonly ReactNode[];
   lede?: ReactNode;
   className?: string;
   align?: "split" | "stack";
@@ -32,17 +32,14 @@ export function SectionHeader({
 
       <div
         className={cn(
-          "grid gap-x-10 gap-y-6 pt-6 md:pt-8",
-          align === "split"
-            ? "lg:grid-cols-12"
-            : "lg:grid-cols-[auto_1fr] lg:items-baseline",
+          "grid gap-x-12 gap-y-5 pt-6 md:pt-8",
+          align === "split" ? "lg:grid-cols-12" : null,
         )}
       >
-        {/* Margin label */}
         <FadeUp
-          y={12}
+          y={10}
           className={cn(
-            "eyebrow flex items-center gap-3 text-dim",
+            "label flex items-center gap-3 text-dim",
             align === "split" && "lg:col-span-12",
           )}
         >
@@ -50,24 +47,22 @@ export function SectionHeader({
           <span>{eyebrow}</span>
         </FadeUp>
 
-        {/* Headline */}
         <h2
           className={cn(
             "display text-[length:var(--step-h2)] text-chalk",
-            align === "split" ? "lg:col-span-7" : "max-w-[18ch]",
+            align === "split" ? "lg:col-span-7" : "max-w-[20ch]",
           )}
         >
           {title.map((line, i) => (
-            <LineReveal key={i} delay={i * 0.08}>
+            <LineReveal key={i} delay={i * 0.07}>
               {line}
             </LineReveal>
           ))}
         </h2>
 
-        {/* Lede */}
         {lede ? (
           <FadeUp
-            delay={0.15}
+            delay={0.12}
             className={cn(
               "lede",
               align === "split" &&

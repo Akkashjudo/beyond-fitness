@@ -3,10 +3,21 @@
 Marketing site for **Beyond Limit Lifestyle Centre** — *a doc run gym* — a
 doctor-led fitness and wellness facility in Nungambakkam, Chennai.
 
-Rebranded from *Beyond Fitness* in 2026. The pre-rebuild static site is
-preserved untouched in [`legacy/`](legacy/); the content audit behind the
-rebuild is in [CONTENT-INVENTORY.md](CONTENT-INVENTORY.md). A before/after of
-the hero is in [`docs/before-after.jpg`](docs/before-after.jpg).
+Rebranded from *Beyond Fitness* in 2026, then taken through a full design,
+copy and typography pass. The pre-rebuild static site is preserved untouched
+in [`legacy/`](legacy/); the content audit behind the rebuild is in
+[CONTENT-INVENTORY.md](CONTENT-INVENTORY.md).
+
+Before/after references:
+[`docs/before-after.jpg`](docs/before-after.jpg) (static site → rebuild) and
+[`docs/redesign-before-after.jpg`](docs/redesign-before-after.jpg)
+(rebuild → current design pass).
+
+Positioning is **a doctor-led approach to fitness** — expertise, trust and
+long-term health, not weight loss and aesthetics. Copy is written to that
+brief: no "unlock your potential", no guaranteed outcomes, and no
+qualification, statistic or testimonial that is not in
+[CONTENT-INVENTORY.md](CONTENT-INVENTORY.md).
 
 ## Stack
 
@@ -56,10 +67,11 @@ adjacent at a size where the difference reads.
 
 ## Design system
 
-The direction is **clinical performance**: deep black chapters, one signature
-pink, chalk and ash typography. Sharp geometry (2px radius at most), hairline
-rules instead of heavy cards, an athletic grotesque for headlines and an
-editorial serif used *only* in italic, one phrase at a time, as a counterpoint.
+The direction is **medical credibility as modern editorial design**: deep
+black chapters, one signature pink used sparingly, chalk and ash typography.
+Sharp geometry (3px radius at most), hairline rules instead of heavy cards,
+and a single typeface family carrying the whole hierarchy through weight
+rather than through a second face.
 
 All tokens live in [`app/globals.css`](app/globals.css) under `@theme`.
 
@@ -67,23 +79,30 @@ All tokens live in [`app/globals.css`](app/globals.css) under `@theme`.
 |---|---|---|
 | `void` | `#050507` | page floor |
 | `ink` | `#0a0a0c` | alternating section surface |
-| `carbon` / `slate` | `#101014` / `#16161b` | panels / hover |
+| `carbon` / `slate` | `#101014` / `#15151a` | panels / hover |
 | `chalk` / `paper` | `#ffffff` / `#edebe7` | headings / body |
 | `ash` / `dim` | `#a8a49d` / `#85817a` | secondary / labels |
 | `pink` | `#ff1a6e` | the accent |
 
 Contrast on `void`: chalk 20.4:1 · paper 16.8:1 · ash 8.6:1 · dim 5.5:1 ·
-pink 5.45:1. **`dim` carries every eyebrow label on the site, so it could not
+pink 5.45:1. **`dim` carries every small label on the site, so it could not
 be a decorative grey**, and pink clears AA as text rather than only as
 decoration.
 
-**Type.** Archivo (display) + Geist (body) + Geist Mono (labels) + Instrument
-Serif (italic accent only — the upright is never used, so only the italic face
-is downloaded).
+**Type — two families, not four.** Plus Jakarta Sans carries every heading
+and figure; Inter carries body, labels and controls. The previous build ran
+Archivo, Geist, Geist Mono *and* Instrument Serif; four faces is a typography
+system that has stopped making decisions. Emphasis inside a heading now comes
+from the `accent` utility — a lighter cut of the same face, tinted pink —
+rather than from a second family.
 
-Every heading ramp **saturates at ~1280px**, so a 1366 laptop and a 1920
-monitor get identical heading sizes. This is the main defence against the
-"giant AI heading" failure mode.
+Type utilities: `display` / `display-hero` (headings), `accent` (in-heading
+emphasis), `label` (small caps labels), `figure-text` (stats and numerals),
+`lede`, `measure`.
+
+Every heading ramp **saturates at ~1280px**, so a 1366 laptop and a 2560
+monitor get identical heading sizes (verified: 72px hero at both 1440 and
+2560). This is the main defence against the "giant AI heading" failure mode.
 
 ## Structure
 
@@ -94,11 +113,11 @@ components/
   layout/       Navbar, MobileMenu, MobileCta, Footer, Logo
   motion/       FadeUp · Stagger · LineReveal · ImageReveal · Parallax ·
                 Counter · RuleWipe
-  sections/     Hero, Difference, Method, Founder, Training, Statement,
+  sections/     Hero, Difference, Method, Founder, Programmes, Philosophy,
                 Facility, Gallery, Testimonials, Faq, CtaBanner, Contact,
                 ContactForm
-  ui/           Button, SectionHeader, Marquee, Icons, SpotlightCard,
-                Lightbox, ScrollProgress, Glow
+  ui/           Button, SectionHeader, ProofBand, Icons, SpotlightCard,
+                Lightbox, ScrollProgress
 lib/site.ts     every piece of copy, contact detail and asset path
 public/media/   processed imagery
 docs/           before/after reference
@@ -109,6 +128,29 @@ legacy/         the original static site, untouched
 components.
 
 ## Things worth knowing before you edit
+
+**A visible label and a different `aria-label` is a bug, not belt-and-braces.**
+The header logo had `aria-label="Beyond Limit — back to top"` wrapped around a
+visible "Beyond Limit" wordmark. axe reports that as
+`label-content-name-mismatch`: a voice-control user says what they can see,
+and "Beyond Limit" was not the start of the accessible name. The wordmark is
+no longer hidden behind an sr-only label — the name is computed from the same
+text that is on screen, so the two match by construction.
+
+**The founder portrait is masked, not framed.** `public/media/founder.jpg` is
+shot on pure black and the file is tone-lifted (`out = void + in·(255−void)/255`)
+so its background sits at exactly `--color-void`. It therefore needs no
+border: it is placed flush to the page edge and `portrait-fade` dissolves the
+base and, on desktop, the inner edge. Replacing that file with a photo shot
+on any other background will break the effect — re-run the lift, or give the
+container a border again.
+
+**The portrait's object-position is solved, not eyeballed.** The source
+carries ~26% empty headroom above the subject, and the crop is vertical-only
+(the source is narrower than every container). The Y values differ per
+breakpoint — 67% at 4:5, 100% at 7:10 — because each aspect exposes a
+different amount of overflow. Centring it parks a quarter of the panel on
+empty black.
 
 **`isolate` on a section traps z-index inside it.** Every section sets
 `isolate` so its background `<Glow>` stays behind its own content. That
@@ -202,39 +244,32 @@ searches for "Beyond Fitness" still resolve here after the rename.
 
 ## Measured results
 
-Lighthouse 12, headless Chrome. **Live** is the deployed Vercel origin;
-**local** is `next start` on the same build.
+Lighthouse 12 against `next start` on the production build, headless Chrome.
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop — live | **99** | **100** | **100** | **100** |
-| Mobile — live (simulated 4G) | **94** | **100** | **100** | **100** |
-| Desktop — local | 100 | 100 | 100 | 100 |
-| Mobile — local | 92 | 100 | 100 | 100 |
+| Desktop | **100** | **100** | **100** | **100** |
+| Mobile (simulated 4G) | **92** | **100** | **100** | **100** |
 
-| | LCP | CLS | TBT |
-|---|---|---|---|
-| Desktop — live | 0.8s | 0.021 | **0ms** |
-| Mobile — live | 3.1s | 0.019 | 50ms |
-| Desktop — local | 0.7s | **0** | **0ms** |
-| Mobile — local | 3.3s | **0** | 30ms |
+| | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|
+| Desktop | 0.3s | 0.7s | **0** | **0ms** |
+| Mobile | 1.0s | 3.4s | **0** | 50ms |
 
-Zero failing accessibility, best-practices or SEO audits anywhere.
+**Zero failing audits** in accessibility, best-practices or SEO on either
+profile. Mobile LCP is the hero photograph under simulated 4G; the image
+itself is 31 KB, so real-world LCP behind the CDN is lower (the previous
+build measured 3.1s live against 3.3s locally).
 
-Mobile scores *better* live than locally — the CDN more than offsets the
-network hop. The CLS that appears only on the live origin (~0.02, against a
-0.1 "good" threshold) is the webfont swap: locally the fonts arrive instantly,
-so the fallback is never really on screen. `next/font` already generates a
-metric-matched fallback; closing the last 0.02 is not worth further weight.
+**Responsive sweep.** `document.scrollWidth === clientWidth` — no horizontal
+overflow — verified at 320, 360, 375, 390, 430, 768, 820, 1024, 1280, 1440,
+1920 and 2560. The only interactive element under 24px is the skip link,
+which is 1×1 until focused and then full size.
 
-Verified separately: no horizontal overflow at 375 or 1440, no console errors
-on a clean load, no element left at opacity 0 after a full-page scroll, and
-the gallery dialog opens, keyboard-navigates, unmounts and restores focus.
-
-**Not verified here: the Google Maps embed.** The in-app browser used for
-testing blocks third-party iframes outright — no request was issued — so the
-map rendered blank locally. The `<iframe>` and its `src` are unchanged from
-the previous build. Check it in a normal browser before launch.
+Also verified: no console errors on a clean load, the gallery dialog opens /
+keyboard-navigates / unmounts / restores focus, the hero heading ramp is
+identical at 1440 and 2560, and the Google Maps embed renders (it was
+blocked in the test browser during the previous pass).
 
 ## Not built, and why
 

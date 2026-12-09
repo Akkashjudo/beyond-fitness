@@ -73,7 +73,7 @@ export function MobileCta() {
               href="#contact"
               className="flex min-h-12 flex-1 items-center justify-center rounded-[2px] bg-pink px-5 text-[0.8125rem] font-medium text-white"
             >
-              Book a Consultation
+              Book Your Consultation
             </a>
             <a
               href={contact.whatsappHref}

@@ -1,9 +1,8 @@
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { contact, site } from "@/lib/site";
+import { contact, contactSection, site } from "@/lib/site";
 import { FadeUp } from "@/components/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { InstagramIcon } from "@/components/ui/Icons";
-import { Glow } from "@/components/ui/Glow";
 import { ContactForm } from "./ContactForm";
 
 const channels = [
@@ -39,27 +38,21 @@ const channels = [
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="section-y relative isolate overflow-hidden bg-ink"
-    >
-      <Glow at="85% 20%" size="45% 55%" intensity={0.1} />
-
+    <section id="contact" className="section-y bg-ink">
       <div className="shell">
         <SectionHeader
           index="08"
-          eyebrow="Book · Call · Visit"
+          eyebrow={contactSection.eyebrow}
           title={[
-            "Start with a",
-            <>
-              <span className="editorial text-pink">conversation.</span>
-            </>,
+            contactSection.headline[0],
+            <span key="accent" className="accent text-pink">
+              {contactSection.headline[1]}
+            </span>,
           ]}
-          lede="Tell us what you're working towards and we'll take it from there — usually within 15 minutes during opening hours."
+          lede={contactSection.lede}
         />
 
-        <div className="mt-14 grid gap-x-16 gap-y-14 lg:mt-20 lg:grid-cols-12">
-          {/* Channels */}
+        <div className="mt-12 grid gap-x-16 gap-y-12 lg:mt-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <ul>
               {channels.map((channel, i) => {
@@ -68,7 +61,7 @@ export function Contact() {
                   <FadeUp
                     key={channel.label}
                     as="li"
-                    delay={i * 0.05}
+                    delay={i * 0.04}
                     className="border-t border-[color:var(--color-rule-soft)] first:border-t-0"
                   >
                     <a
@@ -76,7 +69,7 @@ export function Contact() {
                       {...(channel.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="group flex items-start gap-5 py-6"
+                      className="group flex items-start gap-5 py-5"
                     >
                       <span
                         aria-hidden
@@ -85,16 +78,14 @@ export function Contact() {
                         <Icon className="size-[1.0625rem]" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="eyebrow block text-dim">
+                        <span className="label block text-dim">
                           {channel.label}
                         </span>
                         <span className="mt-2 block text-[0.9375rem] leading-relaxed text-paper">
                           <span className="link-rule">{channel.value}</span>
                         </span>
-                        {/* Always visible: on touch there is no hover, and
-                            this is the cue that the address is tappable. */}
                         {channel.note ? (
-                          <span className="eyebrow mt-2 block text-pink opacity-80 transition-opacity duration-300 group-hover:opacity-100">
+                          <span className="label mt-2 block text-pink opacity-80 transition-opacity duration-300 group-hover:opacity-100">
                             {channel.note} →
                           </span>
                         ) : null}
@@ -106,8 +97,8 @@ export function Contact() {
 
               <FadeUp
                 as="li"
-                delay={0.2}
-                className="flex items-start gap-5 border-t border-[color:var(--color-rule-soft)] py-6"
+                delay={0.18}
+                className="flex items-start gap-5 border-t border-[color:var(--color-rule-soft)] py-5"
               >
                 <span
                   aria-hidden
@@ -116,7 +107,7 @@ export function Contact() {
                   <Clock className="size-[1.0625rem]" />
                 </span>
                 <div>
-                  <span className="eyebrow block text-dim">Hours</span>
+                  <span className="label block text-dim">Hours</span>
                   <dl className="mt-2 space-y-1">
                     {contact.hours.map((slot) => (
                       <div key={slot.days} className="text-[0.9375rem]">
@@ -130,21 +121,22 @@ export function Contact() {
             </ul>
           </div>
 
-          {/* Form */}
-          <FadeUp delay={0.1} className="lg:col-span-6 lg:col-start-7">
+          <FadeUp delay={0.08} className="lg:col-span-6 lg:col-start-7">
             <div className="panel p-6 lg:p-8">
               <h3 className="display text-[length:var(--step-h3)] text-chalk">
-                Request a consultation
+                {contactSection.formTitle}
               </h3>
-              <div className="mt-8">
+              <p className="mt-2 text-[0.9375rem] text-ash">
+                No obligation. We will come back to you with a time.
+              </p>
+              <div className="mt-7">
                 <ContactForm />
               </div>
             </div>
           </FadeUp>
         </div>
 
-        {/* Map */}
-        <FadeUp delay={0.1} className="mt-16 lg:mt-20">
+        <FadeUp delay={0.08} className="mt-14 lg:mt-18">
           <div className="relative aspect-[16/10] w-full overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon sm:aspect-[21/9]">
             <iframe
               src={contact.mapEmbed}

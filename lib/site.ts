@@ -1,10 +1,10 @@
 /**
  * Single source of truth for every piece of Beyond Limit content.
  *
- * Everything here traces back to the legacy site (see CONTENT-INVENTORY.md).
- * Nothing factual — no stat, service, credential or contact detail — is
- * invented. The 2026 rebrand renamed Beyond Fitness to Beyond Limit; the
- * business, address, phone number and people are unchanged.
+ * Everything factual here traces back to the original site (see
+ * CONTENT-INVENTORY.md). No qualification, statistic, service, outcome or
+ * contact detail is invented — the 2026 copy pass rewrote how things are
+ * said, never what is claimed.
  *
  * NOTE: "Beyond Doc" is NOT a stale brand reference — it is physically cast
  * into the dumbbells in /media/dumbbells.jpg. It stays as written.
@@ -13,13 +13,13 @@
 /**
  * Canonical origin for metadata, JSON-LD and the sitemap.
  *
- * beyondfitness.in is in DNS but has no A record, so it currently serves
- * nothing — pointing canonical tags and OG images at it would break every
- * shared link preview. Default to the origin that is actually live, and
- * override it the moment a custom domain is attached to the Vercel project:
+ * No custom domain is attached yet, so this defaults to the origin that is
+ * actually live — pointing canonical tags and OG images at a domain that
+ * serves nothing breaks every shared link preview. Override it the moment a
+ * domain is attached:
  *
  *   Vercel → Settings → Environment Variables
- *   NEXT_PUBLIC_SITE_URL = https://beyondlimit.in
+ *   NEXT_PUBLIC_SITE_URL = https://your-domain.example
  */
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://beyond-fitness-three.vercel.app";
@@ -28,7 +28,7 @@ export const site = {
   name: "Beyond Limit",
   legalName: "Beyond Limit Lifestyle Centre",
   tagline: "a doc run gym",
-  position: "Doctor-Led Fitness · Chennai",
+  position: "A doctor-led approach to fitness",
   url: SITE_URL,
   locality: "Nungambakkam, Chennai",
 } as const;
@@ -72,162 +72,243 @@ export function whatsappLink(message: string) {
   return `${contact.whatsappHref}?text=${encodeURIComponent(message)}`;
 }
 
+/** Labels name what the visitor will find, not what we call it internally. */
 export const nav = [
-  { label: "Method", href: "#method" },
+  { label: "Approach", href: "#approach" },
   { label: "Founder", href: "#founder" },
-  { label: "Training", href: "#training" },
+  { label: "Programmes", href: "#programmes" },
   { label: "Facility", href: "#facility" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** The five verified stages of the Beyond system. */
-export const method = [
-  {
-    n: "01",
-    title: "Blood Analysis",
-    lede: "We start with data, not assumptions.",
-    body: "Comprehensive diagnostics establish your baseline — metabolism, hormones and deficiencies — before a single session is programmed.",
-    image: "/media/lobby.jpg",
-    alt: "The Beyond Limit reception and lobby",
-    position: "30% 55%",
-  },
-  {
-    n: "02",
-    title: "Doctor Consultation",
-    lede: "A physician reads your results.",
-    body: "One-to-one with Dr. Ram Niranjan. Your history, your lifestyle and your goals are interpreted through a clinical lens.",
-    image: "/media/founder.jpg",
-    alt: "Dr. Ram Niranjan, founder of Beyond Limit",
-    position: "58% 20%",
-  },
-  {
-    n: "03",
-    title: "Custom Plan",
-    lede: "Built for your biology.",
-    body: "Nutrition and training are engineered around what your diagnostics actually show — not a template shared across a hundred members.",
-    image: "/media/dumbbells.jpg",
-    alt: "Custom Beyond Doc dumbbells on the rack",
-    position: "52% 45%",
-  },
-  {
-    n: "04",
-    title: "Hybrid Coaching",
-    lede: "Supported on and off the floor.",
-    body: "Train in-house with professional coaches, and carry continuous remote programming and check-ins wherever you are.",
-    image: "/media/training-floor.jpg",
-    alt: "The open training floor at Beyond Limit",
-    position: "48% 50%",
-  },
-  {
-    n: "05",
-    title: "Quarterly Review",
-    lede: "Progress you can prove.",
-    body: "Bloodwork is re-tested and the plan is adjusted against real numbers. Then the cycle begins again.",
-    image: "/media/strength-floor.jpg",
-    alt: "Plate-loaded strength equipment at Beyond Limit",
-    position: "42% 50%",
-  },
-] as const;
+export const hero = {
+  eyebrow: "A doctor-led approach to fitness",
+  headline: ["Fitness With Purpose.", "Health Without Compromise."],
+  description:
+    "A personalised approach to strength, fitness and long-term wellbeing, guided by medical expertise and evidence-informed training principles.",
+  primaryCta: "Book Your Consultation",
+  secondaryCta: "Explore Our Approach",
+  facts: [
+    { value: "5,000", unit: "sq ft", label: "Nungambakkam facility" },
+    { value: "05", unit: "stages", label: "In every programme" },
+    { value: "1:1", unit: "", label: "Coaching attention" },
+  ],
+} as const;
 
-/** Verified services. Deliberately not labelled with a count. */
-export const services = [
-  {
-    title: "The Signature Transformation",
-    summary:
-      "The flagship protocol — diagnostics, consultation, plan, coaching and quarterly review, run as one continuous programme.",
-    image: "/media/entrance.jpg",
-    alt: "The entrance corridor at Beyond Limit",
-    featured: true,
-  },
-  {
-    title: "Personal Training",
-    summary:
-      "One-to-one coaching with certified trainers, working under medical protocol with structured progress review.",
-    image: "/media/training-floor.jpg",
-    alt: "Personal training area on the main floor",
-  },
-  {
-    title: "Weight Training",
-    summary:
-      "Strength programming for sustainable muscle, joint integrity and long-term metabolic resilience.",
-    image: "/media/strength-floor.jpg",
-    alt: "Plate-loaded strength systems",
-  },
-  {
-    title: "HIIT Training",
-    summary:
-      "High-intensity intervals dosed to your measured cardio capacity — intensity that matches what your body can recover from.",
-    image: "/media/training-floor.jpg",
-    alt: "Functional training space on the main floor",
-  },
-  {
-    title: "Indoor Cycling",
-    summary:
-      "Heart-rate-zoned cycling in a dedicated spin studio, for cardiovascular conditioning with a clear target range.",
-    image: "/media/cardio.jpg",
-    alt: "The cardio zone with treadmills beside floor-to-ceiling windows",
-  },
-  {
-    title: "Nutrition Consulting",
-    summary:
-      "Evidence-based meal architecture built around your bloodwork — and around how you actually eat.",
-    image: "/media/lobby.jpg",
-    alt: "Beyond Limit lobby",
-  },
-  {
-    title: "Medical Lifestyle Coaching",
-    summary:
-      "Clinical guidance across sleep, stress and lifestyle factors, managed alongside your training.",
-    image: "/media/founder.jpg",
-    alt: "Dr. Ram Niranjan",
-  },
-  {
-    title: "Hybrid Coaching",
-    summary:
-      "Train in-house and keep continuous remote programming and check-ins — built for people who travel.",
-    image: "/media/dumbbells.jpg",
-    alt: "Beyond Doc dumbbells",
-  },
-  {
-    title: "Gym Membership",
-    summary:
-      "Full access to 5,000 sq ft of premium equipment and recovery, inside a doctor-led environment.",
-    image: "/media/entrance.jpg",
-    alt: "Facility entrance",
-  },
-] as const;
+/** The brand argument. Three beats: setup, inversion, consequence. */
+export const difference = {
+  eyebrow: "Why Beyond Limit",
+  headline: ["More Than a Gym.", "A Better Approach to Health."],
+  lede: "Your fitness should be built around your body, your health and your goals. We bring professional guidance and personalised training together so you build strength, improve physical wellbeing and develop habits that hold.",
+  cells: [
+    {
+      label: "The starting point",
+      title: "Most gyms begin with a workout.",
+      body: "A membership, a floor tour, a split pulled off the shelf. None of it knows whether your thyroid is underactive, your iron is low, or your blood sugar has been drifting for a year.",
+    },
+    {
+      label: "The difference",
+      title: "We begin with your bloodwork.",
+      body: "Diagnostics come first, read by a practising doctor. Only then does anyone decide what you should be lifting, eating or recovering from.",
+      feature: true,
+    },
+    {
+      label: "Why it matters",
+      title: "Two people, one goal, two different plans.",
+      body: "Identical targets can call for opposite programmes. Training built on your own numbers is the difference between progress you can measure and effort you hope is working.",
+    },
+  ],
+} as const;
+
+/** The five verified stages. */
+export const method = {
+  eyebrow: "The approach",
+  headline: ["Five Stages.", "One Continuous Cycle."],
+  lede: "Every member moves through the same protocol — and leaves with a plan no one else is following.",
+  stages: [
+    {
+      n: "01",
+      title: "Blood Analysis",
+      lede: "Data before assumptions.",
+      body: "Comprehensive diagnostics establish your baseline — metabolism, hormones, deficiencies — before a single session is written.",
+      image: "/media/lobby.jpg",
+      alt: "Reception and lounge at Beyond Limit",
+      position: "30% 55%",
+    },
+    {
+      n: "02",
+      title: "Doctor Consultation",
+      lede: "A physician reads your results.",
+      body: "One-to-one with Dr. Ram Niranjan. Your history, your routine and your goals are interpreted through a clinical lens rather than a sales one.",
+      image: "/media/founder.jpg",
+      alt: "Dr. Ram Niranjan, founder of Beyond Limit",
+      position: "50% 26%",
+    },
+    {
+      n: "03",
+      title: "Custom Plan",
+      lede: "Built for your biology.",
+      body: "Training and nutrition engineered around what your diagnostics actually show — not a template shared across a hundred members.",
+      image: "/media/dumbbells.jpg",
+      alt: "Custom Beyond Doc dumbbells on the rack",
+      position: "52% 45%",
+    },
+    {
+      n: "04",
+      title: "Hybrid Coaching",
+      lede: "Supported on and off the floor.",
+      body: "Coaching in-house with professional staff, plus continuous remote programming and check-ins wherever you happen to be that month.",
+      image: "/media/training-floor.jpg",
+      alt: "The open training floor at Beyond Limit",
+      position: "48% 50%",
+    },
+    {
+      n: "05",
+      title: "Quarterly Review",
+      lede: "Progress you can prove.",
+      body: "Bloodwork is re-tested and the plan adjusted against real numbers. Then the cycle begins again.",
+      image: "/media/strength-floor.jpg",
+      alt: "Plate-loaded strength equipment at Beyond Limit",
+      position: "42% 50%",
+    },
+  ],
+} as const;
+
+/**
+ * Services. Each one says who it is for as well as what it is, so the section
+ * reads as nine distinct answers rather than nine paraphrases.
+ */
+export const programmes = {
+  eyebrow: "Programmes",
+  headline: ["Different Goals.", "One Personalised Approach."],
+  lede: "Every programme runs under the same clinical oversight — training, nutrition and recovery managed as one plan rather than three.",
+  items: [
+    {
+      title: "The Signature Transformation",
+      audience: "The full programme, start to finish",
+      summary:
+        "Diagnostics, consultation, programming, coaching and review run as one continuous cycle — so every decision about your training is made with your current numbers in front of us.",
+      image: "/media/entrance.jpg",
+      alt: "The entrance corridor at Beyond Limit",
+      featured: true,
+    },
+    {
+      title: "Personal Training",
+      audience: "One-to-one attention on the floor",
+      summary:
+        "Certified coaches working to a brief set under medical oversight. Sessions are structured, progressed deliberately, and reviewed against what you came here to change.",
+      image: "/media/training-floor.jpg",
+      alt: "Personal training area on the main floor",
+    },
+    {
+      title: "Weight Training",
+      audience: "Strength that holds up over time",
+      summary:
+        "Programming for muscle, joint integrity and metabolic health, built around the load your body can actually recover from rather than an arbitrary split.",
+      image: "/media/strength-floor.jpg",
+      alt: "Plate-loaded strength systems",
+    },
+    {
+      title: "HIIT Training",
+      audience: "Conditioning without overreaching",
+      summary:
+        "Intervals dosed to your measured cardio capacity. Hard enough to move the needle, controlled enough that you recover before the next session.",
+      image: "/media/training-floor.jpg",
+      alt: "Functional training space on the main floor",
+    },
+    {
+      title: "Indoor Cycling",
+      audience: "Cardiovascular work with a clear target",
+      summary:
+        "Heart-rate-zoned sessions in a dedicated spin studio, so you always know which zone you are training in and what it is for.",
+      image: "/media/cardio.jpg",
+      alt: "The cardio zone with treadmills beside floor-to-ceiling windows",
+    },
+    {
+      title: "Nutrition Consulting",
+      audience: "Eating that fits your life",
+      summary:
+        "Meal structure built from your bloodwork and your actual routine — practical enough to keep up once the novelty has worn off.",
+      image: "/media/lobby.jpg",
+      alt: "The lounge at Beyond Limit",
+    },
+    {
+      title: "Medical Lifestyle Coaching",
+      audience: "Sleep, stress and the habits around training",
+      summary:
+        "Clinical guidance on the factors that decide whether training works, managed alongside your programme rather than treated as an afterthought.",
+      image: "/media/founder.jpg",
+      alt: "Dr. Ram Niranjan",
+    },
+    {
+      title: "Hybrid Coaching",
+      audience: "Demanding schedules and frequent travel",
+      summary:
+        "In-house sessions when you are here, continuous programming and check-ins when you are not. Your plan does not pause because you did.",
+      image: "/media/dumbbells.jpg",
+      alt: "Beyond Doc dumbbells",
+    },
+    {
+      title: "Gym Membership",
+      audience: "Training independently, in the right room",
+      summary:
+        "Full access to 5,000 sq ft of equipment and recovery, inside a facility where clinical oversight is there when you want it.",
+      image: "/media/entrance.jpg",
+      alt: "Facility entrance",
+    },
+  ],
+} as const;
+
+export const philosophy = {
+  eyebrow: "Our philosophy",
+  headline: ["Train With Intention.", "Progress With Confidence."],
+  body: "Meaningful progress begins with understanding your individual needs. We prioritise informed decisions, structured training and sustainable improvement over quick fixes — because the plan you can keep is the one that changes anything.",
+} as const;
 
 export const founder = {
+  eyebrow: "The founder",
+  headline: ["The Expertise", "Behind Your Progress."],
   name: "Dr. Ram Niranjan",
   role: "Founder · Beyond Limit Lifestyle Centre",
   credentials: ["M.B.B.S", "Fitness Specialist", "Nutrition Consultant"],
   body: [
-    "A practising medical doctor who works across two disciplines that rarely meet: clinical medicine and scientific fitness.",
-    "Every programme at Beyond Limit carries his clinical oversight — grounded in bloodwork, evidence and individualised exercise science rather than generic training scripts.",
+    "Dr. Ram Niranjan is a practising medical doctor working across two fields that rarely share a room: clinical medicine and scientific fitness.",
+    "That combination is the whole premise of Beyond Limit. Programmes here carry his clinical oversight — grounded in bloodwork, evidence and individual exercise science rather than a training script passed between members.",
   ],
   quote:
     "Fitness isn't a six-week season. It's a clinical decision your body makes for life — when the programme is built right.",
   facts: [
     { label: "Discipline", value: "Medicine + Fitness" },
-    { label: "Approach", value: "Evidence-Based" },
-    { label: "Specialty", value: "Lifestyle Disease" },
+    { label: "Approach", value: "Evidence-informed" },
+    { label: "Focus", value: "Lifestyle disease" },
     { label: "Method", value: "Personalised" },
   ],
   image: "/media/founder.jpg",
 } as const;
 
+export const facility = {
+  eyebrow: "The facility",
+  headline: ["Built For Better", "Training."],
+  lede: "5,000 sq ft in Nungambakkam — closer to a wellness clinic than a commercial gym floor.",
+} as const;
+
+/**
+ * Gallery. Deduplicated in the 2026 pass: the previous rail repeated
+ * training-floor.jpg in two places and ran two architectural renders beside
+ * four photographs without distinguishing them.
+ */
 export const facilityGallery = [
   {
     src: "/media/training-floor.jpg",
     alt: "The open training floor, with plate-loaded machines and racks",
-    label: "Strength + Functional",
+    label: "Strength + functional",
     caption: "The open floor",
     position: "50% 45%",
   },
   {
     src: "/media/dumbbells.jpg",
     alt: "Chrome Beyond Doc dumbbells on a two-tier rack",
-    label: "Custom Equipment",
+    label: "Custom equipment",
     caption: "Beyond Doc dumbbells",
     position: "50% 50%",
   },
@@ -256,32 +337,39 @@ export const facilityGallery = [
   {
     src: "/media/entrance.jpg",
     alt: "The entrance corridor with illuminated columns",
-    label: "The Entrance",
-    caption: "Arrival corridor",
+    label: "Arrival",
+    caption: "Entrance corridor",
     position: "50% 50%",
     render: true,
   },
 ] as const;
 
 export const amenities = [
-  "Air-Conditioned",
-  "Clinical Hygiene",
-  "Steam Rooms (M/W)",
-  "Ice Baths (M/W)",
-  "Premium Lockers",
-  "Luxury Changing",
-  "Premium Pantry",
-  "Spin Studio",
-  "Functional Space",
-  "Modern Equipment",
+  "Air-conditioned throughout",
+  "Clinical hygiene standards",
+  "Steam rooms (M/W)",
+  "Ice baths (M/W)",
+  "Premium lockers",
+  "Luxury changing rooms",
+  "Member pantry",
+  "Dedicated spin studio",
+  "Functional training space",
+  "Modern equipment",
 ] as const;
 
 export const stats = [
   { value: 5000, suffix: " sq ft", label: "Facility in Nungambakkam" },
   { value: 5, suffix: " stages", label: "In the Beyond method" },
   { value: 100, suffix: "%", label: "Doctor supervised" },
-  { value: 1, prefix: "", suffix: " : 1", label: "Coaching attention" },
+  { value: 1, suffix: " : 1", label: "Coaching attention" },
 ] as const;
+
+export const testimonialSection = {
+  eyebrow: "Member experiences",
+  headline: ["Progress,", "In Their Own Words."],
+  disclosure:
+    "Member accounts are individual experiences shared in their own words. Results depend on your starting point, adherence and medical history, and are not a guaranteed outcome.",
+} as const;
 
 export const testimonials = [
   {
@@ -304,17 +392,22 @@ export const testimonials = [
   },
 ] as const;
 
+export const faqSection = {
+  eyebrow: "Questions",
+  headline: ["Before You", "Book."],
+} as const;
+
 export const faqs = [
   {
-    q: "What makes Beyond Limit a doctor-run gym?",
+    q: "What does doctor-led actually mean here?",
     a: "Beyond Limit is founded and clinically supervised by Dr. Ram Niranjan, a practising medical doctor. Diagnostics, nutrition and training are reviewed under medical protocol rather than assembled from generic training scripts.",
   },
   {
-    q: "Is blood analysis included in the programme?",
-    a: "Yes. Comprehensive bloodwork is stage one of the Beyond method — it is the foundation the rest of your plan is built on.",
+    q: "Is blood analysis part of the programme?",
+    a: "Yes. Comprehensive bloodwork is stage one — it is the foundation the rest of your plan is built on, and it is re-tested at each quarterly review.",
   },
   {
-    q: "Can I do hybrid coaching from outside Chennai?",
+    q: "Can I train with you from outside Chennai?",
     a: "Yes. The hybrid model is built for professionals and frequent travellers: a fully personalised plan, weekly check-ins and quarterly reviews regardless of where you train.",
   },
   {
@@ -327,32 +420,40 @@ export const faqs = [
   },
 ] as const;
 
+export const finalCta = {
+  eyebrow: "Start here",
+  headline: ["Your Health Deserves", "More Than Guesswork."],
+  body: "Discover a fitness approach built around your individual needs, goals and long-term wellbeing. Your first consultation is a conversation, not a sales pitch.",
+  primary: "Book Your Consultation",
+  secondary: "Visit the Facility",
+} as const;
+
+export const contactSection = {
+  eyebrow: "Book · call · visit",
+  headline: ["Start With A", "Conversation."],
+  lede: "Tell us what you are working towards and we will take it from there — usually within 15 minutes during opening hours.",
+  formTitle: "Request a consultation",
+} as const;
+
 export const goals = [
-  "Weight Loss & Body Transformation",
-  "Lifestyle Disease Reversal",
-  "Strength & Muscle Building",
-  "Nutrition Consultation",
-  "Doctor's Consultation with Dr. Ram",
-  "Hybrid Online + Offline Coaching",
-  "General Enquiry",
+  "Weight loss & body composition",
+  "Lifestyle disease management",
+  "Strength & muscle building",
+  "Nutrition consultation",
+  "Consultation with Dr. Ram",
+  "Hybrid online + offline coaching",
+  "General enquiry",
 ] as const;
 
-/** Brand phrases — the display row of the marquee. */
-export const marqueeBrand = [
-  "GO BEYOND",
-  "TRAIN WITH PURPOSE",
-  "SCIENCE-LED FITNESS",
-  "MOVE BETTER",
-  "BUILD STRENGTH",
-  "BEYOND LIMIT",
-] as const;
-
-/** Verified credibility claims — the counter-scrolling technical row. */
-export const marqueeProof = [
-  "Doctor Supervised",
-  "Evidence-Based",
-  "Personalised Plans",
-  "Hybrid Coaching",
-  "Blood-Led Programming",
-  "Premium Recovery",
+/**
+ * The proof band. These are the verified differentiators, not slogans — the
+ * previous two-row wall of brand phrases read as decoration and said nothing.
+ */
+export const proofPoints = [
+  "Doctor supervised",
+  "Diagnostics-led programming",
+  "Evidence-informed training",
+  "Personalised plans",
+  "Hybrid coaching",
+  "Quarterly review",
 ] as const;

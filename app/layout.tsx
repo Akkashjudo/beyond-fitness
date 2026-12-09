@@ -1,51 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { contact, site } from "@/lib/site";
 import "./globals.css";
 
-/** Headline voice — athletic grotesque, variable so one file covers 400–700. */
-const archivo = Archivo({
-  variable: "--font-archivo",
+/**
+ * Two families, both variable, both self-hosted by next/font.
+ *
+ * Plus Jakarta Sans carries every heading and figure — its geometry sits
+ * closest to the logo's own letterforms. Inter carries body, labels and
+ * controls. Hierarchy is built from weight and colour rather than from a
+ * third face, which is what keeps the page from reading as a template.
+ */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-/**
- * The editorial counterpoint. Only ever set in italic, so only the italic
- * face is downloaded — the upright is never used and would be dead weight.
- */
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const title = "Beyond Limit — A Doc Run Gym in Chennai";
+const title = "Beyond Limit — Doctor-Led Fitness in Chennai";
 
 const description =
-  "Beyond Limit is a doctor-led fitness and wellness centre in Nungambakkam, Chennai. Founded by Dr. Ram Niranjan — training and nutrition built on your bloodwork, across 5,000 sq ft.";
+  "A doctor-led fitness and wellness centre in Nungambakkam, Chennai. Founded by Dr. Ram Niranjan — training and nutrition built around your diagnostics, across 5,000 sq ft.";
 
 /**
  * Preview deployments must resolve their own OG image, not the production
- * domain's — that host still serves the previous site, so every preview link
- * shared with the client would render a stale or broken card. Production
- * deploys and local builds keep the canonical domain.
+ * domain's — that host serves a different build, so every preview link shared
+ * with the client would render a stale card.
  */
 const metadataOrigin =
   process.env.VERCEL_ENV &&
@@ -63,6 +51,14 @@ export const metadata: Metadata = {
   description,
   applicationName: site.legalName,
   authors: [{ name: site.legalName }],
+  keywords: [
+    "doctor-led gym Chennai",
+    "medical fitness centre Chennai",
+    "personal training Nungambakkam",
+    "nutrition consultation Chennai",
+    "Dr. Ram Niranjan",
+    "Beyond Limit",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -76,7 +72,7 @@ export const metadata: Metadata = {
         url: "/media/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Beyond Limit — a doc run gym in Nungambakkam, Chennai",
+        alt: "Beyond Limit — doctor-led fitness in Nungambakkam, Chennai",
       },
     ],
   },
@@ -101,9 +97,8 @@ export const viewport: Viewport = {
 
 /**
  * Structured data. Every field is drawn from verified content — HealthClub is
- * the accurate schema type for this business. `alternateName` keeps the
- * previous trading name discoverable so existing brand searches still resolve
- * here after the rename.
+ * the accurate schema type. `alternateName` keeps the previous trading name
+ * discoverable so existing brand searches still resolve here.
  */
 const jsonLd = {
   "@context": "https://schema.org",
@@ -121,6 +116,7 @@ const jsonLd = {
   logo: `${site.url}/media/logo-light.png`,
   slogan: site.tagline,
   priceRange: "$$$",
+  currenciesAccepted: "INR",
   address: {
     "@type": "PostalAddress",
     streetAddress: `${contact.address.line1}, ${contact.address.line2}`,
@@ -129,10 +125,15 @@ const jsonLd = {
     postalCode: contact.address.postalCode,
     addressCountry: contact.address.country,
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    addressCountry: "IN",
+  },
   founder: {
     "@type": "Person",
     name: "Dr. Ram Niranjan",
     jobTitle: "Medical Doctor · Fitness & Nutrition Consultant",
+    image: `${site.url}/media/founder.jpg`,
     sameAs: contact.founderInstagram,
   },
   openingHoursSpecification: [
@@ -166,14 +167,11 @@ export default function RootLayout({
     // The font variables must live on <html>, not <body>: Tailwind's @theme
     // declares --font-display on :root, and a var() there can only see custom
     // properties that are also defined on :root.
-    <html
-      lang="en-IN"
-      className={`${archivo.variable} ${instrument.variable} ${geist.variable} ${geistMono.variable}`}
-    >
+    <html lang="en-IN" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-pink focus:px-4 focus:py-3 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-pink focus:px-4 focus:py-3 focus:font-medium focus:text-white"
         >
           Skip to content
         </a>

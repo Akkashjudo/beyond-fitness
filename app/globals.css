@@ -2,78 +2,88 @@
 
 /* ============================================================================
    BEYOND LIMIT — Design System
-   "Clinical Performance": deep black chapters, one signature pink, chalk and
-   ash typography. Sharp geometry, hairline rules, athletic grotesque headlines
-   with an editorial serif used only as a counterpoint.
+   Medical credibility expressed as modern editorial design: deep black, one
+   signature pink used sparingly, and a single typeface family carrying the
+   whole hierarchy through weight rather than through a second face.
    ========================================================================= */
 
 @theme {
-  /* --- Surfaces (dark-first) ------------------------------------------ */
-  --color-void: #050507; /* page floor — the deepest black */
-  --color-ink: #0a0a0c; /* primary section surface */
-  --color-carbon: #101014; /* raised surface — cards, panels */
-  --color-slate: #16161b; /* hover / recessed */
-  --color-steel: #1f1f27; /* strongest hairline before it becomes a fill */
+  /* --- Surfaces -------------------------------------------------------
+     Three steps, not five. Each one has a job: void is the page, ink is the
+     alternating chapter, carbon is anything that lifts off the page. */
+  --color-void: #050507;
+  --color-ink: #0a0a0c;
+  --color-carbon: #101014;
+  --color-slate: #15151a; /* hover state for carbon */
 
   /* --- Type colours ---------------------------------------------------
-     Every value below is measured against --color-void (#050507).
-     chalk 20.4:1 · paper 16.8:1 · ash 8.6:1 · dim 5.5:1 — all clear AA,
-     `dim` included, because it carries every eyebrow label on the site. */
+     Measured against --color-void: chalk 20.4:1 · paper 16.8:1 · ash 8.6:1 ·
+     dim 5.5:1. `dim` carries small labels, so it could not be a decorative
+     grey — it clears AA for body text in its own right. */
   --color-chalk: #ffffff;
-  --color-paper: #edebe7; /* body copy — warm white, not clinical #fff */
-  --color-ash: #a8a49d; /* secondary */
-  --color-dim: #85817a; /* tertiary — labels, meta */
+  --color-paper: #edebe7;
+  --color-ash: #a8a49d;
+  --color-dim: #85817a;
 
-  /* --- Accent — the signature pink, preserved from the original brand --
-     #FF1A6E measures 5.45:1 on void, so it is legible as text and not only
-     as decoration. The logo asset renders in its own native #FC027B; the two
-     never sit adjacent at a size where the 8° hue difference reads. */
+  /* --- Accent ---------------------------------------------------------
+     The signature pink, 5.45:1 on void, so it is legible as text and not
+     only as decoration. Used for one thing per section, never as a wash. */
   --color-pink: #ff1a6e;
   --color-pink-soft: #ff5c95;
   --color-pink-deep: #c8155a;
-  --color-pink-logo: #fc027b;
 
-  /* --- Rules ---------------------------------------------------------- */
+  /* --- Rules ----------------------------------------------------------- */
   --color-rule: rgba(237, 235, 231, 0.12);
   --color-rule-soft: rgba(237, 235, 231, 0.07);
   --color-rule-strong: rgba(237, 235, 231, 0.2);
 
-  /* --- Type ----------------------------------------------------------- */
-  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
-  --font-editorial: var(--font-instrument), Georgia, "Times New Roman", serif;
+  /* --- Type -----------------------------------------------------------
+     Two families. Plus Jakarta Sans carries every heading and figure; Inter
+     carries body, labels and controls. Hierarchy comes from weight, size and
+     colour — never from introducing a third face. */
+  --font-display: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Motion --------------------------------------------------------- */
+  /* --- Motion ----------------------------------------------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-swift: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ---------------------------------------------------------------------------
    Fluid type scale.
-   Every ramp saturates at ~1280px so a 1366 laptop and a 1920 monitor get the
-   SAME heading size. This is the single biggest defence against the "giant AI
-   heading" failure mode — headings stop growing before the viewport does.
+   Every ramp saturates at ~1280px, so a 1366 laptop and a 1920 monitor get
+   the SAME heading size. Headings stop growing before the viewport does,
+   which is the main defence against the blown-up-heading look.
    ------------------------------------------------------------------------ */
 :root {
-  --step-eyebrow: 0.6875rem;
+  --step-label: 0.75rem;
   --step-body: clamp(0.9375rem, 0.9rem + 0.16vw, 1.0625rem);
-  --step-lede: clamp(1.0625rem, 0.98rem + 0.38vw, 1.3125rem);
-  --step-h3: clamp(1.3125rem, 1.15rem + 0.64vw, 1.75rem);
-  --step-h2: clamp(1.9375rem, 1.38rem + 2.2vw, 3.125rem);
-  --step-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --step-hero: clamp(2.875rem, 1.5rem + 5.4vw, 5.75rem);
+  --step-lede: clamp(1.0625rem, 0.98rem + 0.36vw, 1.3125rem);
+  --step-h3: clamp(1.25rem, 1.12rem + 0.56vw, 1.625rem);
+  --step-h2: clamp(1.75rem, 1.3rem + 1.95vw, 2.875rem);
+  --step-h1: clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
+  --step-hero: clamp(2.375rem, 1.6rem + 3.5vw, 4.5rem);
+
+  /* --- Spacing scale ---------------------------------------------------
+     One ramp, used everywhere. Sections and stacks pick from this rather
+     than each inventing their own margins. */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1.25rem;
+  --space-m: 2rem;
+  --space-l: 3rem;
+  --space-xl: clamp(3.5rem, 2rem + 5vw, 6rem);
 
   --header-h: 4.5rem;
   --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
-  --section-y: clamp(5rem, 2.8rem + 8.5vw, 9.5rem);
+  --section-y: clamp(4.5rem, 2.6rem + 7.5vw, 8.5rem);
 
   color-scheme: dark;
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 5.25rem;
+    --header-h: 5rem;
   }
 }
 
@@ -98,15 +108,16 @@
     color: var(--color-paper);
     font-family: var(--font-sans);
     font-size: var(--step-body);
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
-  /* Anchor targets clear the fixed header */
+  /* Anchor targets clear the fixed header. Without this the sticky nav sits
+     on top of every section heading you jump to. */
   [id] {
-    scroll-margin-top: calc(var(--header-h) + 1rem);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
 
   img,
@@ -120,7 +131,9 @@
   h2,
   h3,
   h4 {
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -137,10 +150,9 @@
   :focus-visible {
     outline: 2px solid var(--color-pink);
     outline-offset: 3px;
-    border-radius: 1px;
+    border-radius: 2px;
   }
 
-  /* Native form controls inherit the type system */
   input,
   select,
   textarea,
@@ -149,8 +161,8 @@
     color: inherit;
   }
 
-  /* The select menu itself is painted by the OS — without this it renders as
-     black-on-black on Windows and the options are invisible. */
+  /* The select menu is painted by the OS — without this the options render
+     black-on-black on Windows. */
   select option {
     background: var(--color-carbon);
     color: var(--color-paper);
@@ -162,14 +174,14 @@
    ------------------------------------------------------------------------ */
 @utility shell {
   width: 100%;
-  max-width: 84rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 @utility shell-wide {
   width: 100%;
-  max-width: 96rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -182,62 +194,69 @@
    Type primitives
    ------------------------------------------------------------------------ */
 
-/* The headline voice: tight athletic grotesque. Optical tracking tightens as
-   the size grows, which is what keeps big type from looking blown-up. */
 @utility display {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 0.96;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+/* The hero only. Slightly tighter and heavier than `display`, but still a
+   long way from the all-caps shout the brief asked us to avoid. */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
   letter-spacing: -0.035em;
 }
 
-@utility display-xl {
+/* Emphasis WITHIN a heading, by weight contrast rather than by introducing a
+   second family: a lighter cut of the same face, usually tinted pink. */
+@utility accent {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-}
-
-/* The counterpoint. Used only in italic, only for one phrase at a time —
-   it is what stops the page reading as another all-grotesque gym template. */
-@utility editorial {
-  font-family: var(--font-editorial);
-  font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--step-eyebrow);
-  font-weight: 500;
-  letter-spacing: 0.2em;
+/* Small labels. Deliberately restrained tracking — this is a label, not a
+   decorative element, and the brief asked for less uppercase overall. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--step-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
 }
 
-/* Tracked-out grotesque for numbers, stats and the footer wordmark. */
-@utility structural {
+/* Figures: stats, counters, the footer wordmark. */
+@utility figure-text {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.02;
-  text-transform: uppercase;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility lede {
   font-size: var(--step-lede);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--color-ash);
-  max-width: 46ch;
+  max-width: 54ch;
+}
+
+/* Body copy is capped so lines never run past a comfortable measure, even in
+   a wide container. */
+@utility measure {
+  max-width: 62ch;
 }
 
 /* ---------------------------------------------------------------------------
    Surface treatments
    ------------------------------------------------------------------------ */
 
-/* Film grain — masks upscaling softness in the photography (no source image
-   is wider than 1600px) and gives flat black areas some tooth. */
+/* Film grain. The source photography tops out at 1600px, so flat areas get
+   some tooth and upscaling softness is masked. */
 @utility grain {
   position: relative;
 
@@ -247,37 +266,22 @@
     inset: 0;
     pointer-events: none;
     z-index: 2;
-    opacity: 0.3;
+    opacity: 0.26;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     background-size: 140px 140px;
   }
 }
 
-/* A technical measuring grid, faded out towards the edges. Reads as clinical
-   instrumentation rather than as decoration. */
-@utility tech-grid {
-  background-image:
-    linear-gradient(to right, var(--color-rule-soft) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-rule-soft) 1px, transparent 1px);
-  background-size: 5.5rem 5.5rem;
-  mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(
-    ellipse 75% 60% at 50% 40%,
-    #000 20%,
-    transparent 78%
-  );
-}
-
-/* A card that lifts out of the black: a hair of light at the top edge, a
-   hairline border, and a pink wash that fades in on hover. */
+/* A panel that lifts off the page: hairline border, a hair of light along the
+   top edge. No glass, no glow, no gradient. */
 @utility panel {
   position: relative;
   background: var(--color-carbon);
   border: 1px solid var(--color-rule-soft);
   transition:
-    border-color 0.5s var(--ease-editorial),
-    background-color 0.5s var(--ease-editorial);
+    border-color 0.45s var(--ease-editorial),
+    background-color 0.45s var(--ease-editorial);
 
   &::before {
     content: "";
@@ -291,7 +295,6 @@
       var(--color-rule-strong),
       transparent
     );
-    opacity: 0.8;
   }
 
   &:hover {
@@ -300,8 +303,30 @@
   }
 }
 
+/* Dissolves the founder portrait into the page instead of ending it on a hard
+   edge. The frame is shot on the same black, so the top and left already
+   merge invisibly — but the base (cream chair) and, on desktop, the inner
+   edge beside the text column both cut across light pixels and would read as
+   a pasted-in box.
+   Two gradients intersected, so the corner falls away in both directions. */
+@utility portrait-fade {
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+
+  @media (min-width: 1024px) {
+    mask-image:
+      linear-gradient(to bottom, #000 72%, transparent 99%),
+      linear-gradient(to right, #000 82%, transparent 100%);
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 72%, transparent 99%),
+      linear-gradient(to right, #000 82%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+}
+
 /* ---------------------------------------------------------------------------
-   Underline that draws in on hover — used on text links throughout.
+   Links
    ------------------------------------------------------------------------ */
 @utility link-rule {
   position: relative;
@@ -317,7 +342,7 @@
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.5s var(--ease-editorial);
+    transition: transform 0.45s var(--ease-editorial);
   }
 
   &:hover::after,
@@ -328,7 +353,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Hide scrollbars on horizontal rails while keeping them scrollable
+   Horizontal rails
    ------------------------------------------------------------------------ */
 @utility no-bar {
   scrollbar-width: none;
@@ -339,20 +364,19 @@
   }
 }
 
-/* Fade a horizontal rail out at both ends instead of cutting it off. */
 @utility edge-fade {
   mask-image: linear-gradient(
     to right,
     transparent,
-    #000 4rem,
-    #000 calc(100% - 4rem),
+    #000 5rem,
+    #000 calc(100% - 5rem),
     transparent
   );
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    #000 4rem,
-    #000 calc(100% - 4rem),
+    #000 5rem,
+    #000 calc(100% - 5rem),
     transparent
   );
 }
@@ -360,15 +384,15 @@
 /* ---------------------------------------------------------------------------
    Hero entrance, in CSS rather than JS.
 
-   Everything above the fold — including the primary CTA — must not depend on
-   the motion runtime hydrating. `animation-fill-mode: both` holds the start
-   frame before the delay elapses, so there is no flash of final position, and
-   if CSS loads at all the content always ends up visible.
+   The hero carries the LCP text and the primary CTA, so neither waits on —
+   or can be hidden by — client JS. `animation-fill-mode: both` holds the
+   start frame before the delay elapses, so there is no flash of final
+   position, and if CSS loads at all the content always ends up visible.
    ------------------------------------------------------------------------ */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 1rem, 0);
+    transform: translate3d(0, 0.875rem, 0);
   }
   to {
     opacity: 1;
@@ -386,12 +410,12 @@
 }
 
 @utility rise {
-  animation: rise 0.62s var(--ease-editorial) both;
+  animation: rise 0.6s var(--ease-editorial) both;
   animation-delay: var(--d, 0ms);
 }
 
 @utility unmask {
-  animation: unmask 0.78s var(--ease-editorial) both;
+  animation: unmask 0.74s var(--ease-editorial) both;
   animation-delay: var(--d, 0ms);
 }
 
@@ -403,7 +427,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Marquee track. The duplicated content means -50% lands exactly on a seam.
+   Marquee. The duplicated track means -50% lands exactly on a seam.
    ------------------------------------------------------------------------ */
 @keyframes marquee {
   from {
@@ -421,24 +445,6 @@
   to {
     transform: translate3d(0, 0, 0);
   }
-}
-
-/* A slow pink bloom, used behind a couple of sections so the black has depth
-   without reaching for a gradient mesh. */
-@keyframes bloom {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: translate3d(0, -2%, 0) scale(1.08);
-  }
-}
-
-@utility bloom {
-  animation: bloom 14s ease-in-out infinite;
 }
 
 /* ---------------------------------------------------------------------------

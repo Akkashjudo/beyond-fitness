@@ -16,16 +16,16 @@ import { Lightbox } from "@/components/ui/Lightbox";
  * widths alternate so the rail has rhythm instead of reading as a row of
  * equal tiles.
  *
- * Each frame is a real <button> that opens the full-screen viewer — which
- * also means the rail is operable from the keyboard, and tabbing through it
- * scrolls it, with no custom key handling.
+ * Each frame is a real <button> that opens the full-screen viewer, so the
+ * rail is operable from the keyboard — tabbing through it scrolls it, with
+ * no custom key handling.
  */
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <>
-      <FadeUp className="mt-14 lg:mt-20">
+      <FadeUp className="mt-12 lg:mt-16">
         <ul
           className="no-bar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 md:gap-6"
           style={{
@@ -38,10 +38,9 @@ export function Gallery() {
               key={shot.src + shot.caption}
               className={cn(
                 "shrink-0 snap-start",
-                // alternating widths give the rail a cadence
                 i % 3 === 1
-                  ? "w-[72vw] max-w-[26rem] md:w-[30rem] md:max-w-none"
-                  : "w-[84vw] max-w-[32rem] md:w-[38rem] md:max-w-none",
+                  ? "w-[70vw] max-w-[25rem] md:w-[28rem] md:max-w-none"
+                  : "w-[82vw] max-w-[31rem] md:w-[36rem] md:max-w-none",
               )}
             >
               <button
@@ -61,19 +60,26 @@ export function Gallery() {
                     alt={shot.alt}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 768px) 90vw, 1100px"
+                    sizes="(max-width: 768px) 82vw, 36rem"
                     style={{ objectPosition: shot.position }}
-                    className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    className="object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-void/0 transition-colors duration-500 group-hover:bg-void/25"
+                    className="pointer-events-none absolute inset-0 bg-void/0 transition-colors duration-500 group-hover:bg-void/20"
                   />
-                  {/* Expand affordance — always present on touch, where
-                      there is no hover to reveal it. */}
+
+                  {/* Renders are labelled on the frame itself, not only in a
+                      footnote underneath the rail. */}
+                  {"render" in shot && shot.render ? (
+                    <span className="label absolute top-4 left-4 border border-[color:var(--color-rule-strong)] bg-void/70 px-2.5 py-1.5 text-paper backdrop-blur-sm">
+                      Render
+                    </span>
+                  ) : null}
+
                   <span
                     aria-hidden
-                    className="absolute top-4 right-4 flex size-9 items-center justify-center border border-[color:var(--color-rule-strong)] bg-void/60 text-paper opacity-100 backdrop-blur-sm transition-all duration-400 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"
+                    className="absolute top-4 right-4 flex size-9 items-center justify-center border border-[color:var(--color-rule-strong)] bg-void/60 text-paper opacity-100 backdrop-blur-sm transition-opacity duration-400 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"
                   >
                     <Maximize2 className="size-3.5" />
                   </span>
@@ -82,9 +88,7 @@ export function Gallery() {
                   <span className="text-[0.9375rem] text-chalk transition-colors duration-300 group-hover:text-pink">
                     {shot.caption}
                   </span>
-                  <span className="eyebrow shrink-0 text-dim">
-                    {shot.label}
-                  </span>
+                  <span className="label shrink-0 text-dim">{shot.label}</span>
                 </div>
               </button>
             </li>

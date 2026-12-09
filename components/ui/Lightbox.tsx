@@ -144,7 +144,7 @@ export function Lightbox({
         >
           {/* ---- Bar ------------------------------------------------- */}
           <div className="flex shrink-0 items-center justify-between gap-4 px-[var(--gutter)] py-5">
-            <span className="eyebrow text-dim">
+            <span className="label text-dim">
               {String((index ?? 0) + 1).padStart(2, "0")} /{" "}
               {String(shots.length).padStart(2, "0")}
             </span>
@@ -184,7 +184,7 @@ export function Lightbox({
               <p className="display text-[length:var(--step-h3)] text-chalk">
                 {shot.caption}
               </p>
-              <p className="eyebrow mt-2 text-pink">{shot.label}</p>
+              <p className="label mt-2 text-pink">{shot.label}</p>
             </div>
             <div className="flex gap-2">
               <button

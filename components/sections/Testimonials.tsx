@@ -3,23 +3,23 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { testimonials } from "@/lib/site";
+import { testimonialSection, testimonials } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { FadeUp } from "@/components/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * One member at a time, set at display scale.
+ * One member at a time, set at reading scale rather than at display scale.
  *
- * No avatars, no star rows, no three-up card grid — the quote is the content,
- * so it gets the whole column. Members are selectable by name in the right
- * rail as well as steppable with the arrows, so you can go straight to one
- * rather than cycling.
+ * The previous version ran each quote at --step-h2, which made a three-line
+ * quote the largest type on the page — louder than the headline above it.
+ * These are member sentences, not headlines, so they are set as a lede: still
+ * prominent, no longer shouting.
  *
- * The clinical outcomes members describe are theirs, so they stay in
+ * Members are selectable by name as well as steppable, so you can go straight
+ * to one. The clinical outcomes described are theirs, so they stay in
  * quotation marks and carry a plain disclosure rather than being restated as
  * claims by the business.
  */
@@ -33,90 +33,79 @@ export function Testimonials() {
       step,
     ]);
 
-  const select = (next: number) =>
-    setState(([i]) => [next, next > i ? 1 : -1]);
+  const select = (next: number) => setState(([i]) => [next, next > i ? 1 : -1]);
 
   return (
     <section id="stories" className="section-y bg-ink">
       <div className="shell">
         <SectionHeader
           index="06"
-          eyebrow="Member Stories"
+          eyebrow={testimonialSection.eyebrow}
           title={[
-            "Real people.",
-            <>
-              <span className="editorial text-pink">Measured progress.</span>
-            </>,
+            testimonialSection.headline[0],
+            <span key="accent" className="accent text-pink">
+              {testimonialSection.headline[1]}
+            </span>,
           ]}
         />
 
-        <div className="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-          {/* ---- The quote ------------------------------------------- */}
-          <div className="lg:col-span-8">
-            <SpotlightCard
-              radius="30rem"
-              className="flex h-full flex-col justify-between p-7 lg:p-10"
-            >
-              <span
-                aria-hidden
-                className="editorial block text-[4.5rem] leading-[0.6] text-pink/30"
-              >
-                &ldquo;
+        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="relative min-h-[13rem] sm:min-h-[11rem]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.blockquote
+                  key={index}
+                  initial={{ opacity: 0, y: direction >= 0 ? 14 : -14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: direction >= 0 ? -10 : 10 }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                >
+                  <p className="max-w-[46ch] text-[length:var(--step-lede)] leading-[1.6] text-paper">
+                    <span aria-hidden className="mr-1 text-pink">
+                      &ldquo;
+                    </span>
+                    {item.quote}
+                    <span aria-hidden className="ml-0.5 text-pink">
+                      &rdquo;
+                    </span>
+                  </p>
+                  <footer className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <cite className="display text-[1rem] text-chalk not-italic">
+                      {item.name}
+                    </cite>
+                    <span className="label text-dim">{item.meta}</span>
+                  </footer>
+                </motion.blockquote>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-8 flex items-center gap-6 border-t border-[color:var(--color-rule-soft)] pt-6">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Previous member story"
+                  className="flex size-11 items-center justify-center border border-[color:var(--color-rule)] text-paper transition-colors duration-300 hover:border-pink hover:bg-pink hover:text-white"
+                >
+                  <ArrowLeft aria-hidden className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Next member story"
+                  className="flex size-11 items-center justify-center border border-[color:var(--color-rule)] text-paper transition-colors duration-300 hover:border-pink hover:bg-pink hover:text-white"
+                >
+                  <ArrowRight aria-hidden className="size-4" />
+                </button>
+              </div>
+              <span className="label text-dim">
+                {String(index + 1).padStart(2, "0")} /{" "}
+                {String(testimonials.length).padStart(2, "0")}
               </span>
-
-              {/* Fixed min-height keeps the controls from jumping between
-                  quotes of different lengths. */}
-              <div className="relative mt-6 min-h-[14rem] sm:min-h-[12rem] lg:min-h-[13rem]">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.blockquote
-                    key={index}
-                    initial={{ opacity: 0, y: direction >= 0 ? 18 : -18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: direction >= 0 ? -12 : 12 }}
-                    transition={{ duration: 0.5, ease: EASE }}
-                  >
-                    <p className="display max-w-[26ch] text-[length:var(--step-h2)] text-chalk">
-                      {item.quote}
-                    </p>
-                    <footer className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <cite className="structural text-[0.9375rem] text-pink not-italic">
-                        {item.name}
-                      </cite>
-                      <span className="eyebrow text-dim">{item.meta}</span>
-                    </footer>
-                  </motion.blockquote>
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-10 flex items-center gap-6 border-t border-[color:var(--color-rule-soft)] pt-6">
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => go(-1)}
-                    aria-label="Previous story"
-                    className="flex size-11 items-center justify-center border border-[color:var(--color-rule)] text-paper transition-colors duration-300 hover:border-pink hover:bg-pink hover:text-white"
-                  >
-                    <ArrowLeft aria-hidden className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go(1)}
-                    aria-label="Next story"
-                    className="flex size-11 items-center justify-center border border-[color:var(--color-rule)] text-paper transition-colors duration-300 hover:border-pink hover:bg-pink hover:text-white"
-                  >
-                    <ArrowRight aria-hidden className="size-4" />
-                  </button>
-                </div>
-                <span className="eyebrow text-dim">
-                  {String(index + 1).padStart(2, "0")} /{" "}
-                  {String(testimonials.length).padStart(2, "0")}
-                </span>
-              </div>
-            </SpotlightCard>
+            </div>
           </div>
 
-          {/* ---- Member rail + disclosure ---------------------------- */}
-          <FadeUp delay={0.12} className="lg:col-span-4">
+          <FadeUp delay={0.1} className="lg:col-span-4 lg:col-start-9">
             <ul>
               {testimonials.map((t, i) => (
                 <li key={t.name}>
@@ -124,7 +113,7 @@ export function Testimonials() {
                     type="button"
                     onClick={() => select(i)}
                     aria-current={index === i}
-                    className="group relative flex w-full items-baseline gap-4 border-t border-[color:var(--color-rule-soft)] py-5 text-left last:border-b"
+                    className="group relative flex w-full items-baseline gap-4 border-t border-[color:var(--color-rule-soft)] py-4 text-left last:border-b"
                   >
                     <span
                       aria-hidden
@@ -133,14 +122,6 @@ export function Testimonials() {
                         index === i ? "scale-x-100" : "scale-x-0",
                       )}
                     />
-                    <span
-                      className={cn(
-                        "eyebrow w-6 shrink-0 transition-colors duration-300",
-                        index === i ? "text-pink" : "text-dim",
-                      )}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span className="min-w-0">
                       <span
                         className={cn(
@@ -152,7 +133,7 @@ export function Testimonials() {
                       >
                         {t.name}
                       </span>
-                      <span className="eyebrow mt-1.5 block text-dim">
+                      <span className="label mt-1.5 block text-dim">
                         {t.meta}
                       </span>
                     </span>
@@ -161,10 +142,8 @@ export function Testimonials() {
               ))}
             </ul>
 
-            <p className="mt-7 border-l border-[color:var(--color-rule)] pl-5 text-[0.8125rem] leading-relaxed text-dim">
-              Member accounts are individual experiences shared in their own
-              words. Results depend on your starting point, adherence and
-              medical history, and are not a guaranteed outcome.
+            <p className="mt-6 border-l border-[color:var(--color-rule)] pl-5 text-[0.8125rem] leading-relaxed text-dim">
+              {testimonialSection.disclosure}
             </p>
           </FadeUp>
         </div>

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
-import { faqs } from "@/lib/site";
+import { faqSection, faqs } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { FadeUp } from "@/components/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -10,9 +10,9 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Accordion built on real buttons with aria-expanded/aria-controls, so it is
- * navigable by keyboard and announced correctly. Height is animated by motion
- * rather than by measuring scrollHeight, which keeps it correct when the text
+ * Accordion on real buttons with aria-expanded/aria-controls, so it is
+ * keyboard navigable and announced correctly. Height is animated by motion
+ * rather than by measuring scrollHeight, which keeps it right when the text
  * reflows at a different breakpoint.
  */
 export function Faq() {
@@ -24,16 +24,16 @@ export function Faq() {
       <div className="shell">
         <SectionHeader
           index="07"
-          eyebrow="Questions"
+          eyebrow={faqSection.eyebrow}
           title={[
-            "Before you",
-            <>
-              <span className="editorial text-pink">book.</span>
-            </>,
+            faqSection.headline[0],
+            <span key="accent" className="accent text-pink">
+              {faqSection.headline[1]}
+            </span>,
           ]}
         />
 
-        <div className="mt-12 lg:mt-16 lg:max-w-[62rem]">
+        <div className="mt-10 lg:mt-14 lg:max-w-[58rem]">
           {faqs.map((faq, i) => {
             const isOpen = open === i;
             const panelId = `${baseId}-panel-${i}`;
@@ -42,7 +42,7 @@ export function Faq() {
             return (
               <FadeUp
                 key={faq.q}
-                delay={i * 0.04}
+                delay={i * 0.03}
                 className="relative border-t border-[color:var(--color-rule-soft)] last:border-b"
               >
                 <span
@@ -59,19 +59,8 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-start gap-6 py-6 text-left"
+                    className="group flex w-full items-start gap-5 py-6 text-left"
                   >
-                    {/* Decorative ordinal — kept out of the heading's
-                        accessible name, which should read as the question. */}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "eyebrow shrink-0 pt-1.5 transition-colors duration-300",
-                        isOpen ? "text-pink" : "text-dim",
-                      )}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span
                       className={cn(
                         "display flex-1 text-[length:var(--step-h3)] transition-colors duration-300",
@@ -82,10 +71,9 @@ export function Faq() {
                     >
                       {faq.q}
                     </span>
-                    {/* plus → minus */}
                     <span
                       aria-hidden
-                      className="relative mt-2 block size-3.5 shrink-0"
+                      className="relative mt-2.5 block size-3.5 shrink-0"
                     >
                       <span
                         className={cn(
@@ -112,12 +100,10 @@ export function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.42, ease: EASE }}
+                      transition={{ duration: 0.4, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pt-1 pb-7 pl-[2.75rem] text-ash">
-                        {faq.a}
-                      </p>
+                      <p className="measure pt-1 pb-7 text-ash">{faq.a}</p>
                     </motion.div>
                   ) : null}
                 </AnimatePresence>
