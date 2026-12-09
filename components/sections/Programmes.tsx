@@ -98,7 +98,9 @@ export function Programmes() {
 
           <div className="col-span-6">
             <div className="sticky top-[calc(var(--header-h)+2.5rem)]">
-              <div className="relative aspect-[5/4] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon">
+              {/* 3:2 matches the source frames exactly, so the panel crops
+                  nothing at all. */}
+              <div className="relative aspect-[3/2] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon">
                 {items.map((item, i) => (
                   <motion.div
                     key={item.title}

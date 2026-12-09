@@ -36,12 +36,7 @@ export function Gallery() {
           {facilityGallery.map((shot, i) => (
             <li
               key={shot.src + shot.caption}
-              className={cn(
-                "shrink-0 snap-start",
-                i % 3 === 1
-                  ? "w-[70vw] max-w-[25rem] md:w-[28rem] md:max-w-none"
-                  : "w-[82vw] max-w-[31rem] md:w-[36rem] md:max-w-none",
-              )}
+              className="shrink-0 snap-start"
             >
               <button
                 type="button"
@@ -49,10 +44,17 @@ export function Gallery() {
                 className="group block w-full text-left"
                 aria-label={`Open ${shot.caption} full screen`}
               >
+                {/* Every card is the SAME HEIGHT and takes the width its own
+                    aspect ratio implies — so a portrait frame is simply a
+                    narrower card, not a taller one. Sizing the other way
+                    round left the rail as tall as its tallest card and put a
+                    200px hole under every shorter one. */}
                 <div
                   className={cn(
-                    "relative overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon",
-                    i % 3 === 1 ? "aspect-[3/4]" : "aspect-[4/3]",
+                    "relative h-[54vw] max-h-[17rem] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon md:h-[22rem] md:max-h-none",
+                    "portrait" in shot && shot.portrait
+                      ? "aspect-[4/5]"
+                      : "aspect-[3/2]",
                   )}
                 >
                   <Image
@@ -60,7 +62,8 @@ export function Gallery() {
                     alt={shot.alt}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 768px) 82vw, 36rem"
+                    sizes="(max-width: 768px) 81vw, 33rem"
+                    quality={82}
                     style={{ objectPosition: shot.position }}
                     className="object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
@@ -68,14 +71,6 @@ export function Gallery() {
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-void/0 transition-colors duration-500 group-hover:bg-void/20"
                   />
-
-                  {/* Renders are labelled on the frame itself, not only in a
-                      footnote underneath the rail. */}
-                  {"render" in shot && shot.render ? (
-                    <span className="label absolute top-4 left-4 border border-[color:var(--color-rule-strong)] bg-void/70 px-2.5 py-1.5 text-paper backdrop-blur-sm">
-                      Render
-                    </span>
-                  ) : null}
 
                   <span
                     aria-hidden

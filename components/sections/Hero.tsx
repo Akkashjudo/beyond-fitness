@@ -50,15 +50,15 @@ export function Hero() {
         style={reduced ? undefined : { y: imageY }}
       >
         <Image
-          src="/media/training-floor.jpg"
-          alt="The training floor at Beyond Limit, Nungambakkam"
+          src="/media/floor-overview.jpg"
+          alt="The main training floor at Beyond Limit, Nungambakkam"
           fill
           priority
           fetchPriority="high"
           sizes="100vw"
-          // Narrow viewports crop the sides hard, so bias left-of-centre onto
-          // the racks; wide viewports can show the full frame.
-          className="scale-[1.03] object-cover [object-position:38%_55%] sm:[object-position:45%_55%] lg:[object-position:50%_58%]"
+          // Narrow viewports crop the sides hard, so bias right onto the
+          // racks and the lit wall; wide viewports show the full 3:2 frame.
+          className="scale-[1.03] object-cover [object-position:62%_52%] sm:[object-position:56%_52%] lg:[object-position:50%_54%]"
           quality={82}
         />
       </motion.div>

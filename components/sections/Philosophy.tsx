@@ -38,13 +38,13 @@ export function Philosophy() {
         style={reduced ? undefined : { y }}
       >
         <Image
-          src="/media/entrance.jpg"
+          src="/media/strength-bay.jpg"
           alt=""
           aria-hidden
           fill
           loading="lazy"
           sizes="100vw"
-          className="object-cover [object-position:50%_50%] opacity-50"
+          className="object-cover [object-position:55%_50%] opacity-45"
         />
       </motion.div>
       <div

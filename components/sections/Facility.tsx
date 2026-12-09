@@ -38,13 +38,6 @@ export function Facility() {
       <Gallery />
 
       <div className="shell">
-        {/* Honest labelling: two of the six frames are architectural renders. */}
-        <FadeUp>
-          <p className="mt-5 text-[0.8125rem] text-dim">
-            Reception and entrance corridor shown as architectural renders.
-          </p>
-        </FadeUp>
-
         <div className="mt-14 lg:mt-20">
           <RuleWipe />
           <div className="grid gap-x-16 gap-y-8 pt-9 lg:grid-cols-12">

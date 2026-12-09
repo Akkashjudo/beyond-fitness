@@ -52,7 +52,9 @@ export function Method() {
         <div className="mt-14 hidden gap-x-16 lg:grid lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="sticky top-[calc(var(--header-h)+3rem)]">
-              <div className="relative aspect-[4/5] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon">
+              {/* 4:3, not the previous 4:5 — the photography is 3:2, and a
+                  portrait box would have thrown away 47% of every frame. */}
+              <div className="relative aspect-[4/3] overflow-hidden border border-[color:var(--color-rule-soft)] bg-carbon">
                 {stages.map((stage, i) => (
                   <motion.div
                     key={stage.n}

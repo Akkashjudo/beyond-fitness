@@ -131,9 +131,9 @@ export const method = {
       title: "Blood Analysis",
       lede: "Data before assumptions.",
       body: "Comprehensive diagnostics establish your baseline — metabolism, hormones, deficiencies — before a single session is written.",
-      image: "/media/lobby.jpg",
-      alt: "Reception and lounge at Beyond Limit",
-      position: "30% 55%",
+      image: "/media/cable-station.jpg",
+      alt: "Weight plates and the cable station on the main floor",
+      position: "55% 50%",
     },
     {
       n: "02",
@@ -149,27 +149,27 @@ export const method = {
       title: "Custom Plan",
       lede: "Built for your biology.",
       body: "Training and nutrition engineered around what your diagnostics actually show — not a template shared across a hundred members.",
-      image: "/media/dumbbells.jpg",
-      alt: "Custom Beyond Doc dumbbells on the rack",
-      position: "52% 45%",
+      image: "/media/dumbbell-rack.jpg",
+      alt: "Dumbbell rack beside the Consistency pillar",
+      position: "55% 50%",
     },
     {
       n: "04",
       title: "Hybrid Coaching",
       lede: "Supported on and off the floor.",
       body: "Coaching in-house with professional staff, plus continuous remote programming and check-ins wherever you happen to be that month.",
-      image: "/media/training-floor.jpg",
-      alt: "The open training floor at Beyond Limit",
-      position: "48% 50%",
+      image: "/media/functional-zone.jpg",
+      alt: "The functional training zone at Beyond Limit",
+      position: "50% 50%",
     },
     {
       n: "05",
       title: "Quarterly Review",
       lede: "Progress you can prove.",
       body: "Bloodwork is re-tested and the plan adjusted against real numbers. Then the cycle begins again.",
-      image: "/media/strength-floor.jpg",
-      alt: "Plate-loaded strength equipment at Beyond Limit",
-      position: "42% 50%",
+      image: "/media/strength-bay.jpg",
+      alt: "The strength bay beneath the Dedication pillar",
+      position: "45% 55%",
     },
   ],
 } as const;
@@ -188,8 +188,8 @@ export const programmes = {
       audience: "The full programme, start to finish",
       summary:
         "Diagnostics, consultation, programming, coaching and review run as one continuous cycle — so every decision about your training is made with your current numbers in front of us.",
-      image: "/media/entrance.jpg",
-      alt: "The entrance corridor at Beyond Limit",
+      image: "/media/floor-overview.jpg",
+      alt: "The main training floor at Beyond Limit",
       featured: true,
     },
     {
@@ -197,24 +197,24 @@ export const programmes = {
       audience: "One-to-one attention on the floor",
       summary:
         "Certified coaches working to a brief set under medical oversight. Sessions are structured, progressed deliberately, and reviewed against what you came here to change.",
-      image: "/media/training-floor.jpg",
-      alt: "Personal training area on the main floor",
+      image: "/media/functional-zone.jpg",
+      alt: "The functional training zone, used for one-to-one coaching",
     },
     {
       title: "Weight Training",
       audience: "Strength that holds up over time",
       summary:
         "Programming for muscle, joint integrity and metabolic health, built around the load your body can actually recover from rather than an arbitrary split.",
-      image: "/media/strength-floor.jpg",
-      alt: "Plate-loaded strength systems",
+      image: "/media/power-racks.jpg",
+      alt: "Power racks, platforms and the Smith machine",
     },
     {
       title: "HIIT Training",
       audience: "Conditioning without overreaching",
       summary:
         "Intervals dosed to your measured cardio capacity. Hard enough to move the needle, controlled enough that you recover before the next session.",
-      image: "/media/training-floor.jpg",
-      alt: "Functional training space on the main floor",
+      image: "/media/machine-floor.jpg",
+      alt: "The plate-loaded machine floor",
     },
     {
       title: "Indoor Cycling",
@@ -222,15 +222,15 @@ export const programmes = {
       summary:
         "Heart-rate-zoned sessions in a dedicated spin studio, so you always know which zone you are training in and what it is for.",
       image: "/media/cardio.jpg",
-      alt: "The cardio zone with treadmills beside floor-to-ceiling windows",
+      alt: "The cardio deck, with treadmills beside floor-to-ceiling windows",
     },
     {
       title: "Nutrition Consulting",
       audience: "Eating that fits your life",
       summary:
         "Meal structure built from your bloodwork and your actual routine — practical enough to keep up once the novelty has worn off.",
-      image: "/media/lobby.jpg",
-      alt: "The lounge at Beyond Limit",
+      image: "/media/free-weights.jpg",
+      alt: "The free-weight area and dumbbell rows",
     },
     {
       title: "Medical Lifestyle Coaching",
@@ -245,16 +245,16 @@ export const programmes = {
       audience: "Demanding schedules and frequent travel",
       summary:
         "In-house sessions when you are here, continuous programming and check-ins when you are not. Your plan does not pause because you did.",
-      image: "/media/dumbbells.jpg",
-      alt: "Beyond Doc dumbbells",
+      image: "/media/dumbbell-rack.jpg",
+      alt: "Dumbbell rack beside the Consistency pillar",
     },
     {
       title: "Gym Membership",
       audience: "Training independently, in the right room",
       summary:
         "Full access to 5,000 sq ft of equipment and recovery, inside a facility where clinical oversight is there when you want it.",
-      image: "/media/entrance.jpg",
-      alt: "Facility entrance",
+      image: "/media/leg-press.jpg",
+      alt: "The leg press and pressing station",
     },
   ],
 } as const;
@@ -293,17 +293,32 @@ export const facility = {
 } as const;
 
 /**
- * Gallery. Deduplicated in the 2026 pass: the previous rail repeated
- * training-floor.jpg in two places and ran two architectural renders beside
- * four photographs without distinguishing them.
+ * Gallery — six photographs of the real facility, no frame repeated.
+ *
+ * The two architectural renders that used to sit here are gone: the room has
+ * since been photographed, so showing CGI of it was simply out of date, and
+ * the "shown as renders" disclaimer went with them.
+ *
+ * Each card carries the aspect its photograph was actually shot at, so the
+ * container adapts to the image rather than the image being cut to fit the
+ * container. The nine new frames are 3:2; the cardio deck is a portrait
+ * frame and gets a portrait card — forcing it into 3:2 threw away 43% of it.
+ * Rhythm along the rail comes from card width as well as orientation.
  */
 export const facilityGallery = [
   {
-    src: "/media/training-floor.jpg",
-    alt: "The open training floor, with plate-loaded machines and racks",
-    label: "Strength + functional",
-    caption: "The open floor",
-    position: "50% 45%",
+    src: "/media/power-racks.jpg",
+    alt: "Power racks, lifting platforms and the Smith machine",
+    label: "Racks + platforms",
+    caption: "The lifting floor",
+    position: "50% 50%",
+  },
+  {
+    src: "/media/machine-floor.jpg",
+    alt: "Rows of plate-loaded machines reflected in the mirror wall",
+    label: "Strength",
+    caption: "Plate-loaded systems",
+    position: "50% 50%",
   },
   {
     src: "/media/dumbbells.jpg",
@@ -313,34 +328,26 @@ export const facilityGallery = [
     position: "50% 50%",
   },
   {
+    src: "/media/free-weights.jpg",
+    alt: "The free-weight area and dumbbell rows beside the Consistency pillar",
+    label: "Free weights",
+    caption: "The free-weight bay",
+    position: "55% 50%",
+  },
+  {
     src: "/media/cardio.jpg",
     alt: "Treadmills lined up along floor-to-ceiling windows",
     label: "Cardio",
     caption: "Daylight cardio deck",
     position: "50% 40%",
+    portrait: true,
   },
   {
-    src: "/media/strength-floor.jpg",
-    alt: "Strength area lit in violet, with a pillar reading Dedication",
-    label: "Strength",
-    caption: "Plate-loaded systems",
-    position: "50% 45%",
-  },
-  {
-    src: "/media/lobby.jpg",
-    alt: "Reception and lounge area beneath a lit ceiling grid",
-    label: "Arrival",
-    caption: "Reception + lounge",
-    position: "50% 50%",
-    render: true,
-  },
-  {
-    src: "/media/entrance.jpg",
-    alt: "The entrance corridor with illuminated columns",
-    label: "Arrival",
-    caption: "Entrance corridor",
-    position: "50% 50%",
-    render: true,
+    src: "/media/leg-press.jpg",
+    alt: "The leg press and pressing station under the Discipline pillar",
+    label: "Lower body",
+    caption: "Pressing station",
+    position: "50% 55%",
   },
 ] as const;
 

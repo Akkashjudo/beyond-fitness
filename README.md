@@ -186,20 +186,29 @@ Stop the dev server (and `rm -rf .next` if it already happened).
 React state, so pointer movement never re-renders. It ignores non-mouse
 pointers — a touch "move" would park the glow where the finger lifted.
 
-**Source imagery is low resolution.** Nothing is wider than 1600px and most
-assets are ~1170px. A film-grain overlay masks upscaling on the full-bleed
-sections. Higher-resolution photography is the single biggest available
-visual upgrade.
+**Containers follow the photography, not the other way round.** Nine of the
+eleven frames are 3:2 as shot, so the programme panel and the gallery cards
+are 3:2 and crop nothing; the method panel is 4:3 (an 11% trim) because a
+sticky portrait box would have discarded 47% of every frame. `cardio.jpg` is
+the one portrait frame and carries `portrait: true`, which gives it a
+portrait card — a 3:2 card threw away 43% of it.
 
-**Two gallery images are CGI renders**, not photographs (reception and the
-arrival corridor). They are labelled as such in the Facility section and must
-not be presented as documentary photos.
+**The gallery rail is sized by HEIGHT, not width.** Every card is the same
+height and takes the width its own aspect implies, so a portrait frame is a
+narrower card rather than a taller one. Sizing by width instead left the rail
+as tall as its tallest card and opened a ~200px hole under every shorter one.
 
-**`lobby.jpg` was retouched.** The render carried a wall sign reading BEYOND
-*FITNESS*. The mark and the word BEYOND were already correct, so only the
-sub-line was replaced, using the `LIMIT` lettering lifted from the supplied
-logo and stamped as a multiply so it picks up the wall's own lighting. The
-untouched original is recoverable from git history.
+**Two images are still ~1170px**: `dumbbells.jpg` (the only shot of the cast
+Beyond Doc dumbbells) and `cardio.jpg` (the only shot of the cardio deck).
+Both are kept for their subject, not their resolution. Everything else is
+1616px. Re-shooting those two is the last remaining image upgrade.
+
+**The CGI renders are gone.** `lobby.jpg` and `entrance.jpg` were
+architectural visualisations of rooms that have since been photographed, and
+`lobby.jpg` additionally needed its wall sign retouched from BEYOND *FITNESS*.
+Real photography replaced both, so the retouch and the "shown as renders"
+disclaimer were both retired with them. Recoverable from git history if the
+renders are ever wanted again.
 
 **"Beyond Doc" is not a stale brand reference.** It is physically cast into
 the dumbbells in `dumbbells.jpg`. It stays.
@@ -248,13 +257,18 @@ Lighthouse 12 against `next start` on the production build, headless Chrome.
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | **100** | **100** | **100** | **100** |
-| Mobile (simulated 4G) | **92** | **100** | **100** | **100** |
+| Desktop | **99** | **100** | **100** | **100** |
+| Mobile (simulated 4G) | **93** median of 3 | **100** | **100** | **100** |
 
-| | FCP | LCP | CLS | TBT |
-|---|---|---|---|---|
-| Desktop | 0.3s | 0.7s | **0** | **0ms** |
-| Mobile | 1.0s | 3.4s | **0** | 50ms |
+| | LCP | CLS | TBT |
+|---|---|---|---|
+| Desktop | 0.8s | **0** | **0ms** |
+| Mobile | 3.2s | **0** | 40–70ms |
+
+Mobile performance varies 90–93 run to run on a cold edge; take the median.
+The 1616px photography cost nothing measurable against the 1170px set it
+replaced — mobile LCP is dominated by request queueing, not image bytes (the
+hero transfers at 29 KB).
 
 **Zero failing audits** in accessibility, best-practices or SEO on either
 profile. Mobile LCP is the hero photograph under simulated 4G; the image

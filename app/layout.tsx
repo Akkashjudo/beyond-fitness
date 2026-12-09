@@ -11,10 +11,13 @@ import "./globals.css";
  * controls. Hierarchy is built from weight and colour rather than from a
  * third face, which is what keeps the page from reading as a template.
  */
+// 400 (accent), 600 (display, label) and 700 (display-hero, figures) are the
+// only Jakarta weights the stylesheet asks for. 500 was being downloaded and
+// never used.
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
